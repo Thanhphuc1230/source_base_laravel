@@ -16,7 +16,6 @@
         "predis/predis": "^3.2",
         "realrashid/sweet-alert": "^7.3|^8.0",
         "spatie/laravel-activitylog": "^4.12|^5.0",
-        "spatie/laravel-sitemap": "^7.4",
         "unisharp/laravel-filemanager": "^2.10"
     },
     "require-dev": {
