@@ -6,57 +6,59 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
-use Spatie\Sitemap\Sitemap;
-use Spatie\Sitemap\Tags\Url;
 
 class SitemapService
 {
-    /**
-     * Render dynamic XML sitemap with 12h caching.
-     */
-    public function generateXml(): string
-    {
-        $cacheTtl = 60 * 60 * 12; // 12 hours
+    private const SITEMAP_NS = 'http://www.sitemaps.org/schemas/sitemap/0.9';
 
-        return Cache::remember('dynamic_sitemap_xml', $cacheTtl, function () {
-            $sitemap = Sitemap::create();
+    /**
+     * Render dynamic XML sitemap with 12h caching using pure DOMDocument (no xmlns:xhtml).
+     */
+    public function generateXml(bool $useCache = true): string
+    {
+        $build = function (): string {
+            $dom = new \DOMDocument('1.0', 'UTF-8');
+            $dom->formatOutput = true;
+
+            $urlset = $dom->createElementNS(self::SITEMAP_NS, 'urlset');
+            $dom->appendChild($urlset);
 
             // 1. Homepage
-            $sitemap->add(
-                Url::create('/')
-                    ->setPriority(1.0)
-                    ->setChangeFrequency(Url::CHANGE_FREQUENCY_DAILY)
-                    ->setLastModificationDate(Carbon::now())
-            );
+            $this->appendUrlNode($dom, $urlset, url('/'), Carbon::now(), 'daily', '1.0');
 
             // 2. Product Categories
-            $this->appendModuleSlugs($sitemap, 'tp_cate_products', 0.8, Url::CHANGE_FREQUENCY_WEEKLY, true);
+            $this->appendModuleSlugs($dom, $urlset, 'tp_cate_products', '0.8', 'weekly');
 
             // 3. Products
-            $this->appendModuleSlugs($sitemap, 'tp_products', 0.9, Url::CHANGE_FREQUENCY_DAILY, true);
+            $this->appendModuleSlugs($dom, $urlset, 'tp_products', '0.9', 'daily');
 
             // 4. News Categories
-            $this->appendModuleSlugs($sitemap, 'tp_cate_news', 0.7, Url::CHANGE_FREQUENCY_WEEKLY, false);
+            $this->appendModuleSlugs($dom, $urlset, 'tp_cate_news', '0.7', 'weekly');
 
             // 5. News Articles
-            $this->appendModuleSlugs($sitemap, 'tp_news', 0.8, Url::CHANGE_FREQUENCY_WEEKLY, false);
+            $this->appendModuleSlugs($dom, $urlset, 'tp_news', '0.8', 'weekly');
 
             // 6. Static Pages
-            $this->appendModuleSlugs($sitemap, 'tp_pages', 0.6, Url::CHANGE_FREQUENCY_MONTHLY, false);
+            $this->appendModuleSlugs($dom, $urlset, 'tp_pages', '0.6', 'monthly');
 
-            return $sitemap->render();
-        });
+            $xml = $dom->saveXML() ?: '';
+
+            return ltrim($xml, "\xEF\xBB\xBF\r\n\t ");
+        };
+
+        if (! $useCache) {
+            return $build();
+        }
+
+        return Cache::remember('dynamic_sitemap_xml', 60 * 60 * 12, $build);
     }
 
-    /**
-     * Append active rows from a module table into Sitemap.
-     */
     protected function appendModuleSlugs(
-        Sitemap $sitemap,
+        \DOMDocument $dom,
+        \DOMElement $urlset,
         string $table,
-        float $priority,
-        string $frequency,
-        bool $includeEnglish = false
+        string $priority,
+        string $frequency
     ): void {
         if (! Schema::hasTable($table)) {
             return;
@@ -70,7 +72,8 @@ class SitemapService
         foreach ($rows as $row) {
             $lastmod = Carbon::parse($row->updated_at ?? $row->created_at ?? now());
             $slugs = [];
-            if (!empty($row->slug)) {
+
+            if (! empty($row->slug)) {
                 if (is_string($row->slug) && (str_starts_with($row->slug, '{') || str_starts_with($row->slug, '['))) {
                     $slugs = json_decode($row->slug, true) ?: [];
                 } elseif (is_string($row->slug)) {
@@ -79,16 +82,43 @@ class SitemapService
             }
 
             foreach ($slugs as $loc => $slugVal) {
-                if (!empty($slugVal)) {
-                    $path = ($loc === 'vi') ? '/' . ltrim($slugVal, '/') : '/' . $loc . '/' . ltrim($slugVal, '/');
-                    $sitemap->add(
-                        Url::create($path)
-                            ->setPriority($priority)
-                            ->setChangeFrequency($frequency)
-                            ->setLastModificationDate($lastmod)
-                    );
+                if (! empty($slugVal)) {
+                    $path = ($loc === 'vi' || $loc === 'vn')
+                        ? '/' . ltrim($slugVal, '/')
+                        : '/' . $loc . '/' . ltrim($slugVal, '/');
+
+                    $this->appendUrlNode($dom, $urlset, url($path), $lastmod, $frequency, $priority);
                 }
             }
         }
+    }
+
+    protected function appendUrlNode(
+        \DOMDocument $dom,
+        \DOMElement $urlset,
+        string $loc,
+        Carbon $lastmod,
+        string $changefreq,
+        string $priority
+    ): void {
+        $urlNode = $dom->createElementNS(self::SITEMAP_NS, 'url');
+
+        $locNode = $dom->createElementNS(self::SITEMAP_NS, 'loc');
+        $locNode->appendChild($dom->createTextNode($loc));
+        $urlNode->appendChild($locNode);
+
+        $lastmodNode = $dom->createElementNS(self::SITEMAP_NS, 'lastmod');
+        $lastmodNode->appendChild($dom->createTextNode($lastmod->toAtomString()));
+        $urlNode->appendChild($lastmodNode);
+
+        $freqNode = $dom->createElementNS(self::SITEMAP_NS, 'changefreq');
+        $freqNode->appendChild($dom->createTextNode($changefreq));
+        $urlNode->appendChild($freqNode);
+
+        $priorityNode = $dom->createElementNS(self::SITEMAP_NS, 'priority');
+        $priorityNode->appendChild($dom->createTextNode($priority));
+        $urlNode->appendChild($priorityNode);
+
+        $urlset->appendChild($urlNode);
     }
 }
