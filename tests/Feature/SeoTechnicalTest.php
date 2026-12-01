@@ -17,9 +17,17 @@ class SeoTechnicalTest extends TestCase
         $response = $this->get('/sitemap.xml');
 
         $response->assertStatus(200);
-        $this->assertStringContainsString('xml', $response->headers->get('content-type'));
-        $this->assertStringContainsString('<urlset', $response->getContent());
-        $this->assertStringContainsString('<loc>', $response->getContent());
+        $this->assertStringContainsString('application/xml', (string) $response->headers->get('content-type'));
+
+        $xml = $response->getContent();
+        $this->assertStringStartsWith('<?xml version="1.0" encoding="UTF-8"?>', $xml);
+        $this->assertStringContainsString('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', $xml);
+        $this->assertStringNotContainsString('xmlns:xhtml', $xml);
+        $this->assertStringNotContainsString('xml-stylesheet', $xml);
+        $this->assertStringContainsString('<loc>', $xml);
+        $this->assertStringContainsString('<lastmod>', $xml);
+        $this->assertStringContainsString('<changefreq>', $xml);
+        $this->assertStringContainsString('<priority>', $xml);
     }
 
     /**
