@@ -16,7 +16,7 @@ class SitemapController extends Controller
      */
     public function index()
     {
-        $xmlContent = $this->sitemapService->generateXml();
+        $xmlContent = ltrim($this->sitemapService->generateXml(), "\xEF\xBB\xBF\r\n\t ");
 
         return response($xmlContent, 200, [
             'Content-Type' => 'application/xml; charset=utf-8',
