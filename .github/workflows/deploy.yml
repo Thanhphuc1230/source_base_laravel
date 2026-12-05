@@ -43,14 +43,6 @@ jobs:
             find . -maxdepth 3 -name "*.sql" -type f -delete
             find . -maxdepth 2 -name "*.example*" -type f -delete
             
-            # Đảm bảo nhận diện môi trường đường dẫn Composer
-            export PATH=$PATH:/usr/local/bin:/usr/bin:~/.composer/vendor/bin
-            if command -v composer &> /dev/null; then
-                composer install --no-dev --optimize-autoloader --no-interaction
-            elif [ -f /usr/local/bin/composer ]; then
-                /usr/local/bin/composer install --no-dev --optimize-autoloader --no-interaction
-            fi
-            
             # Tối ưu bộ nhớ đệm Laravel
             php artisan optimize:clear
             php artisan config:cache
