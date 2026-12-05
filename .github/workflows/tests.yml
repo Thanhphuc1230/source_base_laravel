@@ -27,9 +27,6 @@ jobs:
       - name: Copy .env
         run: cp .env.example .env
 
-      - name: Install Composer Dependencies
-        run: composer install --prefer-dist --no-interaction --optimize-autoloader
-
       - name: Generate App Key
         run: php artisan key:generate
 
