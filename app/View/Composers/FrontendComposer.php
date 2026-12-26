@@ -3,6 +3,7 @@
 namespace App\View\Composers;
 
 use App\Models\Brand;
+use App\Models\ContactChannel;
 use App\Models\CateNew;
 use App\Models\CateProduct;
 use App\Models\Menu;
@@ -15,6 +16,7 @@ use App\Models\System;
 use App\Services\CacheService;
 use App\Services\CartService;
 use App\Services\SiteSettingService;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class FrontendComposer
@@ -68,6 +70,17 @@ class FrontendComposer
                 // 1. System settings (Tag: system)
                 'web' => $systemData,
                 'website' => $systemData,
+                'contact_channels' => CacheService::remember('system', 'frontend_contact_channels_data', $cacheTtl, function () {
+                    if (! Schema::hasTable('tp_contact_channels')) {
+                        return collect();
+                    }
+
+                    return ContactChannel::select(['id', 'uuid', 'name', 'type', 'value', 'avatar', 'icon_class', 'bg_color', 'pulse', 'open_new_tab', 'stt', 'status'])
+                        ->where('status', 1)
+                        ->orderBy('stt', 'asc')
+                        ->orderBy('id', 'asc')
+                        ->get();
+                }),
 
                 // 2. Navigation menu (Tag: menu)
                 'menu' => CacheService::remember('menu', 'frontend_menu_data', $cacheTtl, function () {

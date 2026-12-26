@@ -245,7 +245,12 @@
                             <ul class="nav nav-sm flex-column">
                                 @hasPermission('contact.view')
                                     <li class="nav-item">
-                                        <a href="{{ route('admin.contact.index') }}" class="nav-link">{{ $isEn ? 'Inquiries' : 'Liên hệ' }}</a>
+                                        <a href="{{ route('admin.contact.index') }}" class="nav-link {{ request()->routeIs('admin.contact.*') ? 'active' : '' }}">{{ $isEn ? 'Inquiries' : 'Liên hệ' }}</a>
+                                    </li>
+                                @endhasPermission
+                                @hasPermission('system.view')
+                                    <li class="nav-item">
+                                        <a href="{{ route('admin.contact-channel.index') }}" class="nav-link {{ request()->routeIs('admin.contact-channel.*') ? 'active' : '' }}">{{ $isEn ? 'Floating Contact Icons' : 'Nút liên hệ nổi (Kéo thả)' }}</a>
                                     </li>
                                 @endhasPermission
                                 @hasPermission('comment.view')

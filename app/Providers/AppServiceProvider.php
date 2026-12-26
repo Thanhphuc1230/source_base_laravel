@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Brand;
+use App\Models\ContactChannel;
 use App\Models\CateNew;
 use App\Models\CateProduct;
 use App\Models\CateProject;
@@ -91,6 +92,7 @@ class AppServiceProvider extends ServiceProvider
         // Clear frontend cache selectively per model (avoids flushing unrelated cache tags)
         $modelTagMap = [
             System::class => ['system', 'frontend'],
+            ContactChannel::class => ['system', 'frontend'],
             Menu::class => ['menu', 'frontend'],
             Slider::class => ['sliders', 'frontend'],
             CateProduct::class => ['categories', 'products', 'frontend'],
@@ -125,11 +127,15 @@ class AppServiceProvider extends ServiceProvider
                     if ($model === NewsSetting::class || $model === System::class) {
                         NewsSetting::flushMemoryCache();
                     }
-                    if ($model === System::class) {
-                        Cache::forget('frontend_global_data');
-                        Cache::forget('admin_system_config');
+                    try {
+                        if ($model === System::class) {
+                            Cache::forget('frontend_global_data');
+                            Cache::forget('admin_system_config');
+                        }
+                        Cache::forget('dynamic_sitemap_xml');
+                    } catch (\Throwable $e) {
+                        // Graceful degradation when cache backend (e.g. Redis) is unavailable
                     }
-                    Cache::forget('dynamic_sitemap_xml');
                 };
                 $model::saved($flushModelCache);
                 $model::deleted($flushModelCache);
