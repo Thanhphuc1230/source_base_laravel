@@ -43,8 +43,17 @@ jobs:
             find . -maxdepth 3 -name "*.sql" -type f -delete
             find . -maxdepth 2 -name "*.example*" -type f -delete
             
+            # Đảm bảo thư mục storage/framework tồn tại
+            mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
+
+            # Đồng bộ Composer dependencies (chỉ production, không dev) nếu server có Composer
+            if command -v composer >/dev/null 2>&1; then
+              composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+            fi
+
             # Tối ưu bộ nhớ đệm Laravel
             php artisan optimize:clear
+            php artisan migrate --force || true
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache

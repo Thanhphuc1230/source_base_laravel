@@ -20,7 +20,7 @@
     },
     "require-dev": {
         "barryvdh/laravel-debugbar": "^4.0",
-        "barryvdh/laravel-ide-helper": "*",
+        "barryvdh/laravel-ide-helper": "^3.0",
         "fakerphp/faker": "^1.23",
         "laravel/pint": "^1.24",
         "laravel/sail": "^1.41",
@@ -50,7 +50,7 @@
     },
     "scripts": {
         "skeleton": "@php tools/generate-codebase-skeleton.php",
-        "audit": "@php tools/audit-architecture.php",
+        "audit:arch": "@php tools/audit-architecture.php",
         "ide-helper": "@php artisan ide-helper:generate",
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
