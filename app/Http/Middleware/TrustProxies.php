@@ -8,11 +8,23 @@ use Illuminate\Http\Request;
 class TrustProxies extends Middleware
 {
     /**
-     * The trusted proxies for this application.
+     * Resolve trusted proxies from configuration (avoid wildcard '*' spoofing).
+     * Configure TRUSTED_PROXIES in .env (comma-separated IPs/CIDRs, or '*' only behind an isolated reverse proxy).
      *
-     * @var array<int, string>|string|null
+     * @return array<int, string>|string|null
      */
-    protected $proxies = '*';
+    protected function proxies(): array|string|null
+    {
+        $configured = config('app.trusted_proxies');
+        if (empty($configured)) {
+            return null;
+        }
+        if ($configured === '*' || is_array($configured)) {
+            return $configured;
+        }
+
+        return array_values(array_filter(array_map('trim', explode(',', (string) $configured))));
+    }
 
     /**
      * The headers that should be used to detect proxies.

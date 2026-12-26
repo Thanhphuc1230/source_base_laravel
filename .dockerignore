@@ -8,3 +8,10 @@ vendor
 tests
 *.md
 docker-compose*.yml
+dump.rdb
+repomix-output.*
+repomix.config.json
+repomix.summary.json
+_ide_helper.php
+_ide_helper_models.php
+*.sql
