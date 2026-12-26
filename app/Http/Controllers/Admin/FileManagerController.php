@@ -14,10 +14,17 @@ use Intervention\Image\Facades\Image;
 class FileManagerController extends Controller
 {
     protected $basePath = 'public/uploads';
-    protected $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'mp4', 'webm', 'mov', 'ogg'];
-    protected $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
+    protected $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'pdf', 'doc', 'docx', 'xls', 'xlsx', 'mp4', 'webm', 'mov', 'ogg'];
+    protected $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
     protected $videoExtensions = ['mp4', 'webm', 'mov', 'ogg'];
     protected $maxFileSize = 51200; // 50MB in KB
+
+    protected function sanitizeRelativePath(?string $path): string
+    {
+        $clean = str_replace(['\\', "\0"], '/', (string) $path);
+        $segments = array_filter(explode('/', $clean), fn ($seg) => $seg !== '' && $seg !== '.' && $seg !== '..');
+        return implode('/', $segments);
+    }
 
     public function __construct()
     {
@@ -29,7 +36,7 @@ class FileManagerController extends Controller
      */
     public function index(Request $request)
     {
-        $currentPath = $request->get('path', '');
+        $currentPath = $this->sanitizeRelativePath($request->get('path', ''));
         $files = $this->getFiles($currentPath);
 
         return view('admin.filemanager.index', compact('files', 'currentPath'));
@@ -53,7 +60,7 @@ class FileManagerController extends Controller
         }
 
         $uploadedFiles = [];
-        $currentPath = $request->get('path', '');
+        $currentPath = $this->sanitizeRelativePath($request->get('path', ''));
 
         if ($request->hasFile('files')) {
             foreach ($request->file('files') as $file) {
@@ -88,7 +95,12 @@ class FileManagerController extends Controller
             ], 422);
         }
 
-        $fullPath = $this->basePath . '/' . trim($request->path . '/' . $request->filename, '/');
+        $safePath = $this->sanitizeRelativePath($request->path);
+        $safeFilename = basename(str_replace(['\\', "\0"], '/', (string) $request->filename));
+        if ($safeFilename === '' || $safeFilename === '.' || $safeFilename === '..') {
+            return response()->json(['success' => false, 'message' => 'Tên file không hợp lệ'], 422);
+        }
+        $fullPath = $this->basePath . '/' . trim($safePath . '/' . $safeFilename, '/');
 
         if (!Storage::exists($fullPath)) {
             return response()->json([
@@ -242,6 +254,7 @@ class FileManagerController extends Controller
     {
         @ini_set('memory_limit', '1024M');
 
+        $currentPath = $this->sanitizeRelativePath($currentPath);
         $originalName = $file->getClientOriginalName();
         $extension = strtolower($file->getClientOriginalExtension());
 

@@ -47,9 +47,12 @@ class UserRepository extends BaseRepository implements UserRepositoryInterface
             $query->where('status', $filters['status']);
         }
 
-        // Sorting
-        $sortField = $filters['sort_field'] ?? 'created_at';
-        $sortDirection = $filters['sort_direction'] ?? 'desc';
+        // Sorting (whitelisted to prevent SQL/column injection)
+        $allowedSortFields = ['id', 'fullname', 'username', 'email', 'level', 'status', 'created_at'];
+        $sortField = in_array($filters['sort_field'] ?? '', $allowedSortFields, true)
+            ? $filters['sort_field']
+            : 'created_at';
+        $sortDirection = strtolower((string) ($filters['sort_direction'] ?? 'desc')) === 'asc' ? 'asc' : 'desc';
         $query->orderBy($sortField, $sortDirection);
 
         return $query->paginate($perPage);

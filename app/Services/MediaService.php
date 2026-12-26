@@ -22,7 +22,7 @@ class MediaService
      */
     protected $imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
     protected $videoExtensions = ['mp4', 'webm', 'mov', 'ogg'];
-    protected $docExtensions = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'svg', 'ico'];
+    protected $docExtensions = ['pdf', 'doc', 'docx', 'xls', 'xlsx', 'ico'];
 
     public function __construct(MediaRepositoryInterface $mediaRepo)
     {
@@ -51,6 +51,11 @@ class MediaService
 
         $originalName = $file->getClientOriginalName();
         $rawExtension = strtolower($file->getClientOriginalExtension());
+        $allowedExtensions = array_merge($this->imageExtensions, $this->videoExtensions, $this->docExtensions);
+        if (! in_array($rawExtension, $allowedExtensions, true)) {
+            Log::warning('MediaService blocked disallowed file extension: ' . $rawExtension);
+            return null;
+        }
         $cleanModule = Str::slug($module ?: 'general');
         $year = date('Y');
         $month = date('m');

@@ -142,9 +142,26 @@ class DataRemovalService
             $imagePath = public_path("uploads/{$imageFolder}/{$fileName}");
         }
 
-        if (File::exists($imagePath) && ! File::isDirectory($imagePath)) {
+        if ($this->isSafeUploadPath($imagePath) && File::exists($imagePath) && ! File::isDirectory($imagePath)) {
             File::delete($imagePath);
         }
+    }
+
+    /**
+     * Verify resolved path stays strictly inside public/uploads/ (prevent path traversal deletion).
+     */
+    private function isSafeUploadPath(string $imagePath): bool
+    {
+        if (str_contains($imagePath, '..')) {
+            return false;
+        }
+        $uploadsRoot = realpath(public_path('uploads'));
+        $resolved = realpath($imagePath);
+        if ($uploadsRoot === false || $resolved === false) {
+            return false;
+        }
+
+        return str_starts_with($resolved, $uploadsRoot . DIRECTORY_SEPARATOR);
     }
 
     /**
@@ -181,7 +198,7 @@ class DataRemovalService
                 } else {
                     $imagePath = public_path("uploads/{$imageFolder}/{$imageName}");
                 }
-                if (File::exists($imagePath) && ! File::isDirectory($imagePath)) {
+                if ($this->isSafeUploadPath($imagePath) && File::exists($imagePath) && ! File::isDirectory($imagePath)) {
                     File::delete($imagePath);
                 }
             }

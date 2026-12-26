@@ -51,7 +51,7 @@ Route::group(['prefix' => 'admin/files', 'middleware' => ['web', 'auth', 'permis
 });
 
 // UniSharp Laravel Filemanager Routes (CKEditor & Standalone LFM)
-Route::group(['prefix' => 'filemanager', 'middleware' => ['web', 'auth']], function () {
+Route::group(['prefix' => 'filemanager', 'middleware' => ['web', 'checkAuth', 'permission:media.view']], function () {
     \UniSharp\LaravelFilemanager\Lfm::routes();
     Route::any('/upload', [\App\Http\Controllers\Admin\LfmUploadController::class, 'upload'])->name('unisharp.lfm.upload');
 });

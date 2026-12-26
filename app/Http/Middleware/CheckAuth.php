@@ -15,8 +15,14 @@ class CheckAuth
      */
     public function handle(Request $request, Closure $next)
     {
-        if (Auth::check() && in_array(Auth::user()->level, [1, 2, 3, 4])) {
+        if (Auth::check() && in_array((int) Auth::user()->level, [1, 2, 3, 4], true) && (int) Auth::user()->status === 1) {
             return $next($request);
+        }
+
+        if (Auth::check() && (int) Auth::user()->status !== 1) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
         }
 
         if ($request->expectsJson() || $request->ajax()) {

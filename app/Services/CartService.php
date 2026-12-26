@@ -126,9 +126,10 @@ class CartService
         $cart = session()->get('cart', []);
 
         foreach ($request->qty as $stt => $quantity) {
+            $safeQty = max(1, min(999, (int) $quantity));
             foreach ($cart as &$item) {
                 if ($item['stt'] == $stt) {
-                    $item['qty'] = $quantity;
+                    $item['qty'] = $safeQty;
                     break;
                 }
             }

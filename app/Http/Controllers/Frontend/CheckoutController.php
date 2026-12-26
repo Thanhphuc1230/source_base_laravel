@@ -94,10 +94,15 @@ class CheckoutController extends Controller
         }
 
         try {
+            // Track every checkout attempt to prevent order flooding
+            $this->rateLimitService->incrementAttempts($ip);
+
             $orderId = $this->checkoutService->processOrder($request);
 
-            // Clear rate limit attempts on successful checkout
-            $this->rateLimitService->clearAttempts($ip);
+            // Store authorized order ID in session to prevent IDOR enumeration
+            $authorizedOrders = session()->get('authorized_order_ids', []);
+            $authorizedOrders[] = (int) $orderId;
+            session()->put('authorized_order_ids', array_slice(array_unique($authorizedOrders), -20));
 
             return redirect()->route('web.orderSuccess', $orderId);
 
@@ -128,7 +133,17 @@ class CheckoutController extends Controller
                 ?? (is_numeric(key($request->query())) ? key($request->query()) : null);
         }
 
-        $orderDetails = $orderId ? $this->checkoutService->getOrderDetails((int)$orderId) : null;
+        $authorizedOrders = session()->get('authorized_order_ids', []);
+        $isAdmin = \Illuminate\Support\Facades\Auth::check() && in_array((int) \Illuminate\Support\Facades\Auth::user()->level, [1, 2, 3, 4], true);
+        if (! $orderId || (! $isAdmin && ! in_array((int) $orderId, array_map('intval', $authorizedOrders), true))) {
+            Alert::error(
+                app()->getLocale() == 'en' ? 'Order Not Found' : 'Không tìm thấy đơn hàng'
+            );
+
+            return redirect()->route('web.home');
+        }
+
+        $orderDetails = $this->checkoutService->getOrderDetails((int) $orderId);
 
         if (!$orderDetails) {
             Alert::error(

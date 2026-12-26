@@ -15,13 +15,13 @@ class VerifyApiToken
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $token = $request->header('X-App-Token');
-        $expectedToken = env('API_TOKEN');
+        $token = (string) $request->header('X-App-Token', '');
+        $expectedToken = (string) config('services.api_token', env('API_TOKEN', ''));
 
-        if (!$token || $token !== $expectedToken) {
+        if ($expectedToken === '' || $token === '' || ! hash_equals($expectedToken, $token)) {
             return response()->json([
                 'success' => false,
-                'message' => 'Unauthorized. Missing or invalid API Token.'
+                'message' => 'Unauthorized. Missing or invalid API Token.',
             ], 401);
         }
 

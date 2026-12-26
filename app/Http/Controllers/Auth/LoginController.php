@@ -41,14 +41,15 @@ class LoginController extends Controller
             return back()->with(['error' => $this->rateLimitService->getErrorMessage($throttleKey)])->withInput();
         }
 
-        // Validate user exists and verified
+        // Validate user exists, is active, and verified (generic error prevents account enumeration)
+        $genericError = 'Tài khoản hoặc mật khẩu không chính xác.';
         $user = $this->findUser($request->username);
-        if (! $user) {
-            return $this->handleFailedLogin($throttleKey, 'Tài khoản này không tồn tại');
+        if (! $user || (int) $user->status !== 1) {
+            return $this->handleFailedLogin($throttleKey, $genericError);
         }
 
         if (! $this->isUserVerified($user)) {
-            return $this->handleFailedLogin($throttleKey, 'Vui lòng xác thực email');
+            return $this->handleFailedLogin($throttleKey, 'Vui lòng xác thực email trước khi đăng nhập.');
         }
 
         // Attempt authentication
@@ -56,7 +57,7 @@ class LoginController extends Controller
             return $this->handleSuccessfulLogin($request, $throttleKey);
         }
 
-        return $this->handleFailedLogin($throttleKey, 'Mật khẩu không đúng. Vui lòng nhập lại');
+        return $this->handleFailedLogin($throttleKey, $genericError);
     }
 
     /**

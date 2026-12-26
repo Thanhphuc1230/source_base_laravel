@@ -119,11 +119,14 @@ class CheckoutService
      */
     private function createOrderStatus(Request $request, int $shippingId): OrderStatus
     {
+        // Always calculate authoritative total server-side from cart/product prices (prevent price tampering)
+        $serverTotal = max(0, (float) $this->cartService->getTotalPrice());
+
         return OrderStatus::create([
             'uuid_order_status' => Str::uuid(),
             'shipping_id' => $shippingId,
             'payment_method' => $request->payment_method,
-            'total' => $request->total,
+            'total' => $serverTotal,
         ]);
     }
 

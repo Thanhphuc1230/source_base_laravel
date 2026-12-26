@@ -70,11 +70,14 @@ class CacheService
      */
     public static function forgetTag(string $tag): bool
     {
-        if (Cache::supportsTags()) {
-            return Cache::tags([$tag])->flush();
-        } else {
-            // For non-tagged caches, we can't flush by tag, so return true
+        try {
+            if (Cache::supportsTags()) {
+                return Cache::tags([$tag])->flush();
+            }
+
             return true;
+        } catch (\Throwable $e) {
+            return false;
         }
     }
 
@@ -101,10 +104,14 @@ class CacheService
      */
     public static function forget(string $tag, string $key): bool
     {
-        if (Cache::supportsTags()) {
-            return Cache::tags([$tag])->forget($key);
-        } else {
+        try {
+            if (Cache::supportsTags()) {
+                return Cache::tags([$tag])->forget($key);
+            }
+
             return Cache::forget($key);
+        } catch (\Throwable $e) {
+            return false;
         }
     }
 

@@ -59,10 +59,11 @@ class MediaController extends Controller
      */
     public function upload(Request $request): JsonResponse
     {
+        $allowedMimes = 'jpg,jpeg,png,gif,webp,mp4,webm,mov,ogg,pdf,doc,docx,xls,xlsx,ico';
         $request->validate([
             'files' => 'nullable|array',
-            'files.*' => 'file|max:51200', // 50MB
-            'file' => 'nullable|file|max:51200',
+            'files.*' => "file|mimes:{$allowedMimes}|max:51200", // 50MB
+            'file' => "nullable|file|mimes:{$allowedMimes}|max:51200",
             'module' => 'nullable|string|max:50',
         ]);
 

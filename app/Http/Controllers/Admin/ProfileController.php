@@ -50,7 +50,7 @@ class ProfileController extends BaseController
             return back();
         }
 
-        $data = $request->except('_token', 'updated_at');
+        $data = $request->only(['fullname', 'phone', 'address', 'email']);
         
         // Handle avatar - Update existing avatar
         $avatarPath = $this->updateImage($request, $admin, null, 'avatar');
@@ -66,15 +66,19 @@ class ProfileController extends BaseController
 
     public function changePassword(Request $request)
     {
+        $request->validate([
+            'old_password' => ['required', 'string'],
+            'new_password' => ['required', 'string', 'min:8', 'max:128'],
+            'confirm_password' => ['required', 'same:new_password'],
+        ], [
+            'new_password.min' => 'Mật khẩu mới phải có ít nhất 8 ký tự.',
+            'confirm_password.same' => 'Mật khẩu mới và xác thực mật khẩu không giống nhau.',
+        ]);
+
         $user = Auth::user();
         // Kiểm tra mật khẩu cũ
         if (! Hash::check($request->old_password, $user->password)) {
             return back()->with('error', 'Mật khẩu cũ không đúng');
-        }
-
-        // Kiểm tra mật khẩu mới và mật khẩu xác nhận
-        if ($request->new_password !== $request->confirm_password) {
-            return back()->with('error', 'Mật khẩu mới và xác thực mật khẩu không giống nhau');
         }
 
         // Cập nhật mật khẩu mới

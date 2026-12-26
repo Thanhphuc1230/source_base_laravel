@@ -8,7 +8,7 @@
             @if (Session::get('error'))
                 <div class="alert alert-danger mb-xl-0" role="alert" style="list-style-type: none">
                     <li>
-                        <h4>{!! Session::get('error') !!}</h4>
+                        <h4>{{ Session::get('error') }}</h4>
                     </li>
                 </div>
             @endif

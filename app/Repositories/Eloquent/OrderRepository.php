@@ -105,12 +105,17 @@ class OrderRepository extends BaseRepository implements OrderRepositoryInterface
      */
     public function updateStatusByUuid(string $uuid, $status, string $field = 'status')
     {
-        $orderStatus = $this->findByUuid($uuid);
-        if (!$orderStatus) {
+        $allowedFields = ['status'];
+        if (! in_array($field, $allowedFields, true)) {
             return null;
         }
 
-        $orderStatus->$field = $status;
+        $orderStatus = $this->findByUuid($uuid);
+        if (! $orderStatus) {
+            return null;
+        }
+
+        $orderStatus->$field = (int) $status;
         $orderStatus->save();
 
         try {
