@@ -110,10 +110,11 @@
                 </p>
                 <form action="{{ route('web.postSubscribe') }}" method="POST" class="space-y-2">
                     @csrf
+                    <label for="footer-subscribe-email" class="sr-only">Địa chỉ email đăng ký</label>
                     <div class="relative">
-                        <input type="email" name="email" required placeholder="Nhập địa chỉ email..." class="w-full bg-charcoal-700 border border-charcoal-600 text-white rounded-lg pl-4 pr-10 py-2.5 text-xs focus:outline-none focus:border-taupe-oak placeholder-stone-500 transition-colors">
-                        <button type="submit" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-taupe-light hover:text-white transition-colors p-1" title="Gửi đăng ký">
-                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <input id="footer-subscribe-email" type="email" name="email" required placeholder="Nhập địa chỉ email..." class="w-full bg-charcoal-700 border border-charcoal-600 text-white rounded-[4px] pl-3.5 pr-12 py-2.5 text-xs focus:outline-none focus:border-taupe-oak placeholder-stone-400 transition-colors">
+                        <button type="submit" aria-label="Gửi đăng ký" class="absolute right-0 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-taupe-light hover:text-white transition-colors cursor-pointer" title="Gửi đăng ký">
+                            <i class="fa-solid fa-paper-plane text-xs" aria-hidden="true"></i>
                         </button>
                     </div>
                 </form>
@@ -128,7 +129,7 @@
                 <p class="flex items-center"><i class="fa-solid fa-location-dot text-taupe-light mr-1.5"></i> {{ $web->address_vn ?? $web->address }}</p>
                 @endif
                 @if(!empty($web->phone))
-                <p class="flex items-center"><i class="fa-solid fa-phone text-taupe-light mr-1.5"></i> {{ $web->phone }}</p>
+                <a href="tel:{{ preg_replace('/[^0-9+]/', '', $web->phone) }}" class="flex items-center hover:text-white transition-colors"><i class="fa-solid fa-phone text-taupe-light mr-1.5" aria-hidden="true"></i> {{ $web->phone }}</a>
                 @endif
             </div>
         </div>

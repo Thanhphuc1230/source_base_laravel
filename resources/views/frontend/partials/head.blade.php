@@ -86,12 +86,24 @@
     tailwind.config = {
         theme: {
             extend: {
+                screens: {
+                    xs: '480px',
+                },
+                fontSize: {
+                    '3xs': ['0.625rem', { lineHeight: '0.875rem' }],
+                    '2xs': ['0.6875rem', { lineHeight: '1rem' }],
+                },
                 colors: {
-                    cream: '#F9F8F6',
+                    cream: {
+                        DEFAULT: '#F9F8F6',
+                        200: '#EDE8E1',
+                    },
                     'cream-surface': '#FFFFFF',
                     'beige-warm': '#F4F0EA',
                     charcoal: {
                         DEFAULT: '#2C2C2A',
+                        muted: '#555550',
+                        light: '#6E6E6A',
                         900: '#1E1E1C',
                         800: '#2C2C2A',
                         700: '#3D3D3A',

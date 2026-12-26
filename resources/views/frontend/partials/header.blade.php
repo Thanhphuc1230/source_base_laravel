@@ -1,4 +1,5 @@
-<nav class="bg-white/95 backdrop-blur-md border-b border-border-subtle sticky top-0 z-40 shadow-xs transition-all duration-300">
+<header class="bg-white border-b border-border-subtle sticky top-0 z-40 transition-colors duration-200">
+<nav aria-label="Điều hướng chính">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20">
             <!-- Brand Logo -->
@@ -35,13 +36,13 @@
                                 @if($hasChildren)
                                     <!-- Dropdown Menu with pt-1.5 seamless hover bridge -->
                                     <div class="dropdown-menu-editorial absolute left-0 top-full pt-1.5 w-60 z-50">
-                                        <div class="bg-white rounded-2xl shadow-xl border border-border-subtle p-2 space-y-1">
+                                        <div class="bg-white rounded-[2px] border border-border-subtle p-1.5 space-y-0.5">
                                             @foreach($item->children as $child)
                                                 @php
                                                     $childUrl = getUrlMenu($child);
                                                     $isChildActive = isActiveMenu($child);
                                                 @endphp
-                                                <a href="{{ $childUrl }}" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-charcoal hover:bg-beige-warm hover:text-taupe-oak transition-colors {{ $isChildActive ? 'bg-beige-warm text-taupe-oak font-semibold' : '' }}">
+                                                <a href="{{ $childUrl }}" class="flex items-center justify-between px-3 py-2 rounded-[2px] text-xs font-medium text-charcoal hover:bg-beige-warm hover:text-taupe-oak transition-colors {{ $isChildActive ? 'bg-beige-warm text-taupe-oak font-semibold' : '' }}">
                                                     <span>{{ lang($child, 'name') }}</span>
                                                     <i class="fa-solid fa-chevron-right text-3xs opacity-40"></i>
                                                 </a>
@@ -90,7 +91,7 @@
 
 
                 <!-- Hamburger Mobile Menu Toggle -->
-                <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 text-charcoal hover:text-taupe-oak focus:outline-none transition-colors" aria-label="Toggle Navigation">
+                <button type="button" id="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-charcoal hover:text-taupe-oak focus:outline-none transition-colors" aria-label="Mở menu điều hướng">
                     <i class="fa-solid fa-bars text-xl"></i>
                 </button>
             </div>
@@ -98,7 +99,7 @@
     </div>
 
     <!-- Mobile Drawer Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-border-subtle py-4 px-6 shadow-xl max-h-[80vh] overflow-y-auto">
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-border-subtle py-4 px-5 max-h-[80vh] overflow-y-auto">
         <ul class="space-y-2">
             @if(isset($menu) && $menu->isNotEmpty())
                 @foreach($menu as $item)
@@ -109,12 +110,12 @@
                     @endphp
                     <li class="border-b border-border-subtle/50 pb-2">
                         <div class="flex items-center justify-between">
-                            <a href="{{ $url }}" class="block py-1.5 text-sm font-semibold uppercase tracking-wider {{ $isActive ? 'text-taupe-oak' : 'text-charcoal hover:text-taupe-oak' }}">
+                            <a href="{{ $url }}" class="block py-2 text-sm font-semibold uppercase tracking-wider {{ $isActive ? 'text-taupe-oak' : 'text-charcoal hover:text-taupe-oak' }}">
                                 {{ lang($item, 'name') }}
                             </a>
                             @if($hasChildren)
-                                <button type="button" onclick="this.nextElementSibling ? this.nextElementSibling.classList.toggle('hidden') : null; this.parentElement.nextElementSibling.classList.toggle('hidden')" class="p-1 text-charcoal-light">
-                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                <button type="button" data-submenu-toggle aria-expanded="false" aria-label="Mở danh mục con" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-charcoal-light hover:text-charcoal">
+                                    <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200"></i>
                                 </button>
                             @endif
                         </div>
@@ -167,5 +168,6 @@
         </ul>
     </div>
 </nav>
+</header>
 
-<script src="{{ asset('frontend/js/header.js') }}"></script>
+<script defer src="{{ asset('frontend/js/header.js') }}?v={{ file_exists(public_path('frontend/js/header.js')) ? filemtime(public_path('frontend/js/header.js')) : '1.0' }}"></script>

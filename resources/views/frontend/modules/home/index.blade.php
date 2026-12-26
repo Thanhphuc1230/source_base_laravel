@@ -62,24 +62,24 @@
                 @break
 
             @case('flash_sale')
-                <section class="py-14 md:py-20 bg-white border-t border-border-subtle scroll-anim fade-up" id="bespoke-products">
-                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div class="flex flex-col md:flex-row items-center justify-between mb-10">
-                            <h2 class="text-2xl sm:text-3xl font-heading font-semibold text-charcoal tracking-tight">
-                                {{ $section->localized_title }}
-                            </h2>
-                        </div>
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
-                            @if(isset($hot_products) && $hot_products->isNotEmpty())
+                @if(isset($hot_products) && $hot_products->isNotEmpty())
+                    <section class="py-10 md:py-14 bg-white border-t border-border-subtle scroll-anim fade-up" id="bespoke-products">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="flex flex-col md:flex-row items-center justify-between mb-8">
+                                <h2 class="text-2xl sm:text-3xl font-heading font-semibold text-charcoal tracking-tight">
+                                    {{ $section->localized_title }}
+                                </h2>
+                            </div>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 items-stretch">
                                 @foreach($hot_products->take($section->limit) as $product)
-                                    <div class="w-full">
+                                    <div class="w-full h-full flex flex-col">
                                         @include('frontend.components.product-card', ['product' => $product])
                                     </div>
                                 @endforeach
-                            @endif
+                            </div>
                         </div>
-                    </div>
-                </section>
+                    </section>
+                @endif
                 @break
 
             @case('category_products')
@@ -89,7 +89,7 @@
                         : ($hot_products ?? collect())->take($section->limit);
                 @endphp
                 @if($sectionProducts->isNotEmpty())
-                    <section class="py-14 md:py-20 bg-white border-t border-border-subtle scroll-anim fade-up">
+                    <section class="py-10 md:py-14 bg-white border-t border-border-subtle scroll-anim fade-up">
                         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                             <div class="flex items-center justify-between mb-8">
                                 <h2 class="text-2xl sm:text-3xl font-heading font-semibold text-charcoal tracking-tight">
@@ -101,9 +101,9 @@
                                     </a>
                                 @endif
                             </div>
-                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 items-stretch">
                                 @foreach($sectionProducts->take($section->limit) as $product)
-                                    <div class="w-full">
+                                    <div class="w-full h-full flex flex-col">
                                         @include('frontend.components.product-card', ['product' => $product])
                                     </div>
                                 @endforeach
@@ -152,9 +152,10 @@
                         ? $section->getRelation('resolved_items')
                         : ($latest_news ?? collect())->take($section->limit);
                 @endphp
-                <section class="py-14 md:py-20 bg-white border-t border-border-subtle scroll-anim fade-up" id="architecture-journal">
+                @if($sectionNews->isNotEmpty())
+                <section class="py-10 md:py-14 bg-white border-t border-border-subtle scroll-anim fade-up" id="architecture-journal">
                     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div class="flex flex-col md:flex-row items-center justify-between mb-10">
+                        <div class="flex flex-col md:flex-row items-center justify-between mb-8">
                             <h2 class="text-2xl sm:text-3xl font-heading font-semibold text-charcoal tracking-tight">
                                 {{ $section->localized_title }}
                             </h2>
@@ -164,7 +165,7 @@
                                 </a>
                             @endif
                         </div>
-                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6">
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-6 items-stretch">
                             @foreach($sectionNews->take($section->limit) as $post)
                                 <article class="card-editorial overflow-hidden flex flex-col justify-between group h-full rounded-none border border-border-subtle bg-white">
                                     <div class="aspect-16-11 overflow-hidden bg-neutral-50 zoom-container relative">
@@ -182,13 +183,14 @@
                         </div>
                     </div>
                 </section>
+                @endif
                 @break
         @endswitch
     @endforeach
 
     <!-- About Section (Dynamic from DB) -->
     @if(isset($about_section) && $about_section)
-        <section class="py-14 md:py-20 bg-white border-b border-border-subtle scroll-anim fade-up" id="factory-about">
+        <section class="py-10 md:py-14 bg-white border-b border-border-subtle scroll-anim fade-up" id="factory-about">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
                     <!-- Left Column: Sharp 4:3 Image -->
@@ -211,7 +213,7 @@
                             </h2>
                         </div>
 
-                        <div class="text-xs sm:text-sm text-charcoal-muted leading-relaxed space-y-3">
+                        <div class="text-sm sm:text-base text-charcoal-muted leading-7 space-y-3">
                             {!! lang($about_section, 'content') !!}
                         </div>
 
@@ -251,30 +253,27 @@
         </section>
     @endif
 
-    <!-- 3. Section Dự Án Chọn Lọc (Grid 3 cột md:grid-cols-2 lg:grid-cols-3 gap-8, tỉ lệ ảnh 16:11, tag Modern Organic) -->
-    <section class="py-[15px] bg-cream scroll-anim fade-up" id="featured-projects">
+    <!-- Featured Projects Section -->
+    @if(isset($featured_projects) && $featured_projects->isNotEmpty())
+    <section class="py-10 md:py-14 bg-cream border-t border-border-subtle scroll-anim fade-up" id="featured-projects">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between mb-12">
-                <div class="text-center md:text-left space-y-1.5">
-                    <span class="badge-editorial">
-                        Tuyển Tập Dự Án Tiêu Biểu
-                    </span>
+            <div class="flex flex-col md:flex-row items-center justify-between mb-8">
+                <div class="text-center md:text-left">
                     <h2 class="text-2xl sm:text-3xl lg:text-4xl font-heading font-semibold text-charcoal tracking-tight">
-                        Kiệt Tác Kiến Trúc & Nội Thất
+                        Dự Án Tiêu Biểu
                     </h2>
                 </div>
                 <div class="mt-4 md:mt-0">
                     <a href="{{ url('/thiet-ke-thi-cong') }}" class="inline-flex items-center space-x-2 text-xs font-semibold uppercase tracking-wider text-charcoal hover:text-taupe-oak transition-colors group">
-                        <span>Xem tất cả công trình</span>
+                        <span>Xem tất cả</span>
                         <i class="fa-solid fa-arrow-right text-taupe-oak group-hover:translate-x-1.5 transition-transform"></i>
                     </a>
                 </div>
             </div>
 
             <!-- Projects Grid: 3 columns desktop, 16:11 aspect ratio -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @if(isset($featured_projects) && $featured_projects->isNotEmpty())
-                    @foreach($featured_projects as $proj)
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+                @foreach($featured_projects as $proj)
                         @php
                             $projName = lang($proj, 'name');
                             $projSlug = lang($proj, 'slug');
@@ -318,12 +317,8 @@
                             </div>
                         </article>
                     @endforeach
-                @else
-                    <div class="col-span-1 md:col-span-2 lg:col-span-3 text-center py-12 text-charcoal-light">
-                        Đang cập nhật danh mục công trình kiến trúc.
-                    </div>
-                @endif
             </div>
         </div>
     </section>
+    @endif
 @endsection

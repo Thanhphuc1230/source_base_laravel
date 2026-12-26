@@ -55,9 +55,31 @@ function resetInterval() {
     startInterval();
 }
 
-// Initialize carousel autoplay
+// Initialize carousel autoplay & mobile touch swipe
 document.addEventListener('DOMContentLoaded', () => {
-    if (totalSlides > 0) {
+    if (totalSlides > 1) {
         startInterval();
+
+        const sliderEl = document.getElementById('main-slider');
+        if (sliderEl) {
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            sliderEl.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            sliderEl.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 40) {
+                    if (diff > 0) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
+                }
+            }, { passive: true });
+        }
     }
 });
