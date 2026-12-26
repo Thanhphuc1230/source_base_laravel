@@ -9,6 +9,9 @@
   },
   "devDependencies": {
     "@ast-grep/cli": "^0.38.0",
-    "repomix": "^0.2.30"
+    "repomix": "^1.19.0"
+  },
+  "overrides": {
+    "tar": "^8.2.1"
   }
 }
