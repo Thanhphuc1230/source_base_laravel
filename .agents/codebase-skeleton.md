@@ -1,6 +1,6 @@
 # Codebase Architecture Skeleton Map
 
-> Generated: 2026-11-10 04:59:41
+> Generated: 2026-12-26 19:33:58
 > This document provides a high-speed instant lookup index of all Models, Repositories, Services, Controllers, and public method signatures.
 
 ## Table of Contents
@@ -22,7 +22,7 @@
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `About extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_abouts`
-- **Fillable**: `uuid`, `name_vn`, `name_en`, `intro_vn`, `intro_en`, `content_vn`, `content_en`, `image`, `link`, `status`, `stt`, `stats`
+- **Fillable**: `uuid`, `name`, `intro`, `content`, `name_vn`, `name_en`, `intro_vn`, `intro_en`, `content_vn`, `content_en`, `image`, `link`, `status`, `stt`, `stats`
 - **Public API Methods**:
   ```php
   function getNameAttribute()
@@ -32,6 +32,8 @@
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -61,6 +63,9 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class Analytic`
@@ -77,14 +82,17 @@
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `Brand extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_brands`
-- **Fillable**: `name_vn`, `name_en`, `slug_vn`, `slug_en`, `image_vn`, `image_en`, `stt`, `uuid`, `status`
+- **Fillable**: `name`, `slug`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `image_vn`, `image_en`, `stt`, `uuid`, `status`
 - **Public API Methods**:
   ```php
+  function getNameAttribute()
   function getSlugAttribute()
   function getSlugVnAttribute()
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -115,13 +123,16 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class CateNew`
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `CateNew extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_cate_news`
-- **Fillable**: `uuid`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `image_vn`, `image_en`, `stt`, `parent_id`
+- **Fillable**: `uuid`, `name`, `slug`, `intro`, `content`, `keyword`, `description`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `seo_score`, `image_vn`, `image_en`, `stt`, `parent_id`
 - **Eloquent Relationships**:
   - `children()`: `hasMany(CateNew::class, 'parent_id', 'id_cate_new')`
   - `news()`: `hasMany(News::class, 'category_id', 'id_cate_new')->where('status', 1)->orderBy('stt', 'asc')`
@@ -139,6 +150,8 @@
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -180,16 +193,19 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class CateProduct`
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `CateProduct extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_cate_products`
-- **Fillable**: `uuid`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `image_vn`, `image_en`, `stt`, `parent_id`
+- **Fillable**: `uuid`, `name`, `slug`, `intro`, `content`, `keyword`, `description`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `seo_score`, `image_vn`, `image_en`, `stt`, `parent_id`
 - **Eloquent Relationships**:
   - `children()`: `hasMany(CateProduct::class, 'parent_id', 'id_cate_product')`
-  - `products()`: `hasMany(Product::class, 'category_id', 'id_cate_product')->where('status', 1) ->select('id_product','uuid', 'name_vn', 'slug_vn', 'slug_en', 'price','image_vn', 'image_en', 'intro_vn', 'category_id', 'status','hot','stt', 'created_at') ->orderBy('stt', 'asc')`
+  - `products()`: `hasMany(Product::class, 'category_id', 'id_cate_product')->where('status', 1) ->select('id_product', 'uuid', 'name', 'slug', 'price', 'image_vn', 'image_en', 'intro', 'category_id', 'status', 'hot', 'stt', 'created_at') ->orderBy('stt', 'asc')`
   - `parent()`: `belongsTo(CateProduct::class, 'parent_id', 'id_cate_product')`
   - `activities()`: `morphMany(ActivitylogServiceProvider::determineActivityModel(), 'subject')`
 - **Public API Methods**:
@@ -206,6 +222,8 @@
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -247,13 +265,16 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class CateProject`
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `CateProject extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_cate_projects`
-- **Fillable**: `uuid`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `image_vn`, `image_en`, `stt`, `parent_id`, `status`, `home`
+- **Fillable**: `uuid`, `name`, `slug`, `intro`, `content`, `keyword`, `description`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `image_vn`, `image_en`, `stt`, `parent_id`, `status`, `home`
 - **Eloquent Relationships**:
   - `children()`: `hasMany(CateProject::class, 'parent_id', 'id_cate_project')`
   - `projects()`: `hasMany(Project::class, 'category_id', 'id_cate_project')->where('status', 1)->orderBy('stt', 'asc')`
@@ -270,6 +291,8 @@
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -299,13 +322,16 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class CateService`
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `CateService extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_cate_services`
-- **Fillable**: `uuid`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `image_vn`, `image_en`, `stt`, `parent_id`
+- **Fillable**: `uuid`, `name`, `slug`, `intro`, `content`, `keyword`, `description`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `image_vn`, `image_en`, `stt`, `parent_id`
 - **Eloquent Relationships**:
   - `children()`: `hasMany(CateService::class, 'parent_id', 'id_cate_service')`
   - `services()`: `hasMany(Service::class, 'category_id', 'id_cate_service')->where('status', 1)->orderBy('stt', 'asc')`
@@ -322,6 +348,8 @@
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -351,6 +379,9 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class ChatMessage`
@@ -471,16 +502,78 @@
   static function factory($count = null, $state = [])
   ```
 
+### `class ContactChannel`
+- **Namespace**: `\App\Models`
+- **Hierarchy**: `ContactChannel extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
+- **Table**: `tp_contact_channels`
+- **Fillable**: `uuid`, `name`, `type`, `value`, `avatar`, `icon_class`, `bg_color`, `pulse`, `open_new_tab`, `stt`, `status`
+- **Eloquent Relationships**:
+  - `activities()`: `morphMany(ActivitylogServiceProvider::determineActivityModel(), 'subject')`
+- **Public API Methods**:
+  ```php
+  function getAvatarUrlAttribute(): ?string
+  function getResolvedHrefAttribute(): string
+  function getDefaultIconClassAttribute(): string
+  function shouldOpenNewTab(): bool
+  static function all($columns = []): Illuminate\Database\Eloquent\Collection
+  static function destroy($ids): int
+  function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getObservableEvents()
+  function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
+  function getImageVnAttribute($value)
+  function getImageEnAttribute($value)
+  function getImageAttribute($value = null)
+  function getAvatarAttribute($value)
+  function getLogoAttribute($value)
+  function getFaviconAttribute($value)
+  function getShareImageAttribute($value)
+  function getActivitylogOptions(): Spatie\Activitylog\LogOptions
+  static function addLogChange(Spatie\Activitylog\Contracts\LoggablePipe $pipe): void
+  function isLogEmpty(array $changes): bool
+  function disableLogging(): self
+  function enableLogging(): self
+  function activities(): Illuminate\Database\Eloquent\Relations\MorphMany
+  function getDescriptionForEvent(string $eventName): string
+  function getLogNameToUse(): ?string
+  function attributesToBeLogged(): array
+  function shouldLogUnguarded(): bool
+  function attributeValuesToBeLogged(string $processingEvent): array
+  static function logChanges(Illuminate\Database\Eloquent\Model $model): array
+  function applyScopes(): Illuminate\Database\Eloquent\Builder|static
+  function cache(array $tags = []): Illuminate\Contracts\Cache\Factory|Illuminate\Contracts\Cache\Repository
+  function disableModelCaching(): static
+  function flushCache(array $tags = []): void
+  function isCachable(): bool
+  function shouldFallbackToDatabase(): bool
+  function isCacheConnectionException(Throwable $exception): bool
+  function withCacheFallback(callable $operation, string $context, ?callable $fallback = null): mixed
+  static function bootCachable(): void
+  function newModelCachingEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function scopeDisableCache(Illuminate\Database\Eloquent\Builder $query): Illuminate\Database\Eloquent\Builder
+  function scopeWithCacheCooldownSeconds(Illuminate\Database\Eloquent\Builder $query, ?int $seconds = null): Illuminate\Database\Eloquent\Builder
+  static function pivotSyncing($callback, $priority = 0)
+  static function pivotSynced($callback, $priority = 0)
+  static function pivotAttaching($callback, $priority = 0)
+  static function pivotAttached($callback, $priority = 0)
+  static function pivotDetaching($callback, $priority = 0)
+  static function pivotDetached($callback, $priority = 0)
+  static function pivotUpdating($callback, $priority = 0)
+  static function pivotUpdated($callback, $priority = 0)
+  static function factory($count = null, $state = [])
+  ```
+
 ### `class Feature`
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `Feature extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_features`
-- **Fillable**: `title_vn`, `title_en`, `content_vn`, `content_en`, `image`, `stt`, `uuid`, `status`
+- **Fillable**: `title`, `content`, `title_vn`, `title_en`, `content_vn`, `content_en`, `image`, `stt`, `uuid`, `status`
 - **Public API Methods**:
   ```php
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -511,6 +604,9 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class FeedBack`
@@ -608,6 +704,22 @@
   static function factory($count = null, $state = [])
   ```
 
+### `class HomeSection`
+- **Namespace**: `\App\Models`
+- **Hierarchy**: `HomeSection extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
+- **Table**: `tp_home_sections`
+- **Fillable**: `uuid`, `type`, `reference_id`, `title_vn`, `title_en`, `limit`, `stt`, `status`
+- **Eloquent Relationships**:
+  - `categoryProduct()`: `belongsTo(CateProduct::class, 'reference_id', 'id_cate_product')`
+  - `categoryNews()`: `belongsTo(CateNew::class, 'reference_id', 'id_cate_new')`
+- **Public API Methods**:
+  ```php
+  function categoryProduct()
+  function categoryNews()
+  function getLocalizedTitleAttribute(): string
+  static function factory($count = null, $state = [])
+  ```
+
 ### `class MailConfig`
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `MailConfig extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
@@ -651,7 +763,7 @@
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `Menu extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_menus`
-- **Fillable**: `uuid`, `name_vn`, `name_en`, `link`, `slug`, `type`, `parent_id`, `object_id`, `stt`
+- **Fillable**: `uuid`, `name`, `name_vn`, `name_en`, `link`, `slug`, `type`, `parent_id`, `object_id`, `stt`
 - **Eloquent Relationships**:
   - `children()`: `hasMany(Menu::class, 'parent_id', 'id_menu') ->with('children') ->orderBy('stt', 'asc')`
   - `activeChildren()`: `hasMany(Menu::class, 'parent_id', 'id_menu') ->where('status', 1) ->with('activeChildren') ->orderBy('stt', 'asc')`
@@ -662,6 +774,8 @@
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function applyScopes(): Illuminate\Database\Eloquent\Builder|static
@@ -685,13 +799,16 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class News`
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `News extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_news`
-- **Fillable**: `uuid`, `name_vn`, `name_en`, `intro_vn`, `intro_en`, `content_vn`, `content_en`, `category_id`, `stt`, `slug_vn`, `slug_en`, `image_vn`, `image_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `status`, `home`
+- **Fillable**: `uuid`, `name`, `slug`, `intro`, `content`, `keyword`, `description`, `name_vn`, `name_en`, `intro_vn`, `intro_en`, `content_vn`, `content_en`, `category_id`, `stt`, `slug_vn`, `slug_en`, `image_vn`, `image_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `seo_score`, `status`, `home`
 - **Eloquent Relationships**:
   - `cate()`: `belongsTo(CateNew::class, 'category_id', 'id_cate_new')`
   - `activities()`: `morphMany(ActivitylogServiceProvider::determineActivityModel(), 'subject')`
@@ -699,6 +816,8 @@
   ```php
   function getSlugAttribute()
   function getNameAttribute()
+  function getIntroAttribute()
+  function getContentAttribute()
   function getImageAttribute()
   function getKeywordAttribute()
   function getKeywordsAttribute()
@@ -707,6 +826,8 @@
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -748,6 +869,9 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class NewsSetting`
@@ -941,7 +1065,7 @@
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `Page extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_pages`
-- **Fillable**: `uuid`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `content_vn`, `content_en`, `footer`, `stt`, `image_vn`, `image_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `parent_id`
+- **Fillable**: `uuid`, `name`, `slug`, `content`, `keyword`, `description`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `content_vn`, `content_en`, `footer`, `stt`, `image_vn`, `image_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `parent_id`
 - **Eloquent Relationships**:
   - `activities()`: `morphMany(ActivitylogServiceProvider::determineActivityModel(), 'subject')`
 - **Public API Methods**:
@@ -949,12 +1073,15 @@
   function getSlugAttribute()
   function getNameAttribute()
   function getImageAttribute()
+  function getContentAttribute()
   function getKeywordAttribute()
   function getKeywordsAttribute()
   function getDescriptionAttribute()
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -996,6 +1123,58 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
+  ```
+
+### `class Partner`
+- **Namespace**: `\App\Models`
+- **Hierarchy**: `Partner extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
+- **Table**: `tp_partners`
+- **Fillable**: `name`, `slug`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `image_vn`, `image_en`, `stt`, `uuid`, `status`
+- **Public API Methods**:
+  ```php
+  function getSlugAttribute()
+  function getSlugVnAttribute()
+  static function all($columns = []): Illuminate\Database\Eloquent\Collection
+  static function destroy($ids): int
+  function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
+  function getObservableEvents()
+  function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
+  function getImageVnAttribute($value)
+  function getImageEnAttribute($value)
+  function getImageAttribute($value = null)
+  function getAvatarAttribute($value)
+  function getLogoAttribute($value)
+  function getFaviconAttribute($value)
+  function getShareImageAttribute($value)
+  function applyScopes(): Illuminate\Database\Eloquent\Builder|static
+  function cache(array $tags = []): Illuminate\Contracts\Cache\Factory|Illuminate\Contracts\Cache\Repository
+  function disableModelCaching(): static
+  function flushCache(array $tags = []): void
+  function isCachable(): bool
+  function shouldFallbackToDatabase(): bool
+  function isCacheConnectionException(Throwable $exception): bool
+  function withCacheFallback(callable $operation, string $context, ?callable $fallback = null): mixed
+  static function bootCachable(): void
+  function newModelCachingEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function scopeDisableCache(Illuminate\Database\Eloquent\Builder $query): Illuminate\Database\Eloquent\Builder
+  function scopeWithCacheCooldownSeconds(Illuminate\Database\Eloquent\Builder $query, ?int $seconds = null): Illuminate\Database\Eloquent\Builder
+  static function pivotSyncing($callback, $priority = 0)
+  static function pivotSynced($callback, $priority = 0)
+  static function pivotAttaching($callback, $priority = 0)
+  static function pivotAttached($callback, $priority = 0)
+  static function pivotDetaching($callback, $priority = 0)
+  static function pivotDetached($callback, $priority = 0)
+  static function pivotUpdating($callback, $priority = 0)
+  static function pivotUpdated($callback, $priority = 0)
+  static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class Permission`
@@ -1042,15 +1221,20 @@
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `Product extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_products`
-- **Fillable**: `uuid`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `intro_vn`, `intro_en`, `price`, `price_old`, `content_vn`, `content_en`, `image_vn`, `image_en`, `image_detail`, `video`, `stt`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `category_id`, `brand_id`, `quantity`, `status`, `hot`, `home`, `sale`
+- **Fillable**: `uuid`, `name`, `slug`, `intro`, `content`, `keyword`, `description`, `name_vn`, `name_en`, `slug_vn`, `slug_en`, `intro_vn`, `intro_en`, `price`, `price_old`, `content_vn`, `content_en`, `image_vn`, `image_en`, `image_detail`, `video`, `stt`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `seo_score`, `category_id`, `brand_id`, `quantity`, `status`, `hot`, `home`, `sale`
 - **Eloquent Relationships**:
   - `cate()`: `belongsTo(CateProduct::class, 'category_id', 'id_cate_product')`
   - `brand()`: `belongsTo(Brand::class, 'brand_id', 'id_brand')`
+  - `attributes()`: `hasMany(ProductAttribute::class, 'product_id', 'id_product')->orderBy('stt', 'asc')`
+  - `variants()`: `hasMany(ProductVariant::class, 'product_id', 'id_product')`
+  - `activeVariants()`: `hasMany(ProductVariant::class, 'product_id', 'id_product')->where('status', true)`
   - `activities()`: `morphMany(ActivitylogServiceProvider::determineActivityModel(), 'subject')`
 - **Public API Methods**:
   ```php
   function getSlugAttribute()
   function getNameAttribute()
+  function getIntroAttribute()
+  function getContentAttribute()
   function getImageAttribute()
   function getVideoUrlAttribute()
   function getKeywordAttribute()
@@ -1060,9 +1244,14 @@
   function scopeOutOfStock($query)
   function cate()
   function brand()
+  function attributes()
+  function variants()
+  function activeVariants()
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -1104,6 +1293,53 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
+  ```
+
+### `class ProductAttribute`
+- **Namespace**: `\App\Models`
+- **Hierarchy**: `ProductAttribute extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
+- **Table**: `tp_product_attributes`
+- **Fillable**: `product_id`, `name`, `name_vn`, `name_en`, `values_json`, `stt`
+- **Eloquent Relationships**:
+  - `product()`: `belongsTo(Product::class, 'product_id', 'id_product')`
+- **Public API Methods**:
+  ```php
+  function product()
+  function getNameAttribute()
+  static function all($columns = []): Illuminate\Database\Eloquent\Collection
+  static function destroy($ids): int
+  function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
+  function getObservableEvents()
+  function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
+  function applyScopes(): Illuminate\Database\Eloquent\Builder|static
+  function cache(array $tags = []): Illuminate\Contracts\Cache\Factory|Illuminate\Contracts\Cache\Repository
+  function disableModelCaching(): static
+  function flushCache(array $tags = []): void
+  function isCachable(): bool
+  function shouldFallbackToDatabase(): bool
+  function isCacheConnectionException(Throwable $exception): bool
+  function withCacheFallback(callable $operation, string $context, ?callable $fallback = null): mixed
+  static function bootCachable(): void
+  function newModelCachingEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function scopeDisableCache(Illuminate\Database\Eloquent\Builder $query): Illuminate\Database\Eloquent\Builder
+  function scopeWithCacheCooldownSeconds(Illuminate\Database\Eloquent\Builder $query, ?int $seconds = null): Illuminate\Database\Eloquent\Builder
+  static function pivotSyncing($callback, $priority = 0)
+  static function pivotSynced($callback, $priority = 0)
+  static function pivotAttaching($callback, $priority = 0)
+  static function pivotAttached($callback, $priority = 0)
+  static function pivotDetaching($callback, $priority = 0)
+  static function pivotDetached($callback, $priority = 0)
+  static function pivotUpdating($callback, $priority = 0)
+  static function pivotUpdated($callback, $priority = 0)
+  static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class ProductSetting`
@@ -1149,11 +1385,57 @@
   static function factory($count = null, $state = [])
   ```
 
+### `class ProductVariant`
+- **Namespace**: `\App\Models`
+- **Hierarchy**: `ProductVariant extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
+- **Table**: `tp_product_variants`
+- **Fillable**: `product_id`, `sku`, `option_values`, `price`, `price_old`, `quantity`, `image`, `is_default`, `status`
+- **Eloquent Relationships**:
+  - `product()`: `belongsTo(Product::class, 'product_id', 'id_product')`
+- **Public API Methods**:
+  ```php
+  function product()
+  function getVariantNameAttribute(): string
+  static function all($columns = []): Illuminate\Database\Eloquent\Collection
+  static function destroy($ids): int
+  function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getObservableEvents()
+  function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
+  function getImageVnAttribute($value)
+  function getImageEnAttribute($value)
+  function getImageAttribute($value = null)
+  function getAvatarAttribute($value)
+  function getLogoAttribute($value)
+  function getFaviconAttribute($value)
+  function getShareImageAttribute($value)
+  function applyScopes(): Illuminate\Database\Eloquent\Builder|static
+  function cache(array $tags = []): Illuminate\Contracts\Cache\Factory|Illuminate\Contracts\Cache\Repository
+  function disableModelCaching(): static
+  function flushCache(array $tags = []): void
+  function isCachable(): bool
+  function shouldFallbackToDatabase(): bool
+  function isCacheConnectionException(Throwable $exception): bool
+  function withCacheFallback(callable $operation, string $context, ?callable $fallback = null): mixed
+  static function bootCachable(): void
+  function newModelCachingEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function scopeDisableCache(Illuminate\Database\Eloquent\Builder $query): Illuminate\Database\Eloquent\Builder
+  function scopeWithCacheCooldownSeconds(Illuminate\Database\Eloquent\Builder $query, ?int $seconds = null): Illuminate\Database\Eloquent\Builder
+  static function pivotSyncing($callback, $priority = 0)
+  static function pivotSynced($callback, $priority = 0)
+  static function pivotAttaching($callback, $priority = 0)
+  static function pivotAttached($callback, $priority = 0)
+  static function pivotDetaching($callback, $priority = 0)
+  static function pivotDetached($callback, $priority = 0)
+  static function pivotUpdating($callback, $priority = 0)
+  static function pivotUpdated($callback, $priority = 0)
+  static function factory($count = null, $state = [])
+  ```
+
 ### `class Project`
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `Project extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_projects`
-- **Fillable**: `uuid`, `name_vn`, `name_en`, `intro_vn`, `intro_en`, `content_vn`, `content_en`, `category_id`, `stt`, `slug_vn`, `slug_en`, `image_vn`, `image_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `status`, `home`
+- **Fillable**: `uuid`, `name`, `slug`, `intro`, `content`, `keyword`, `description`, `name_vn`, `name_en`, `intro_vn`, `intro_en`, `content_vn`, `content_en`, `category_id`, `stt`, `slug_vn`, `slug_en`, `image_vn`, `image_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `status`, `home`
 - **Eloquent Relationships**:
   - `cate()`: `belongsTo(CateProject::class, 'category_id', 'id_cate_project')`
   - `activities()`: `morphMany(ActivitylogServiceProvider::determineActivityModel(), 'subject')`
@@ -1161,6 +1443,8 @@
   ```php
   function getSlugAttribute()
   function getNameAttribute()
+  function getIntroAttribute()
+  function getContentAttribute()
   function getImageAttribute()
   function getKeywordAttribute()
   function getKeywordsAttribute()
@@ -1169,6 +1453,8 @@
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -1209,6 +1495,19 @@
   static function pivotDetached($callback, $priority = 0)
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
+  static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
+  ```
+
+### `class Redirect`
+- **Namespace**: `\App\Models`
+- **Hierarchy**: `Redirect extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
+- **Table**: `tp_redirects`
+- **Fillable**: `uuid`, `source_url`, `target_url`, `status_code`, `hits`, `last_hit_at`, `is_active`, `note`
+- **Public API Methods**:
+  ```php
   static function factory($count = null, $state = [])
   ```
 
@@ -1273,7 +1572,7 @@
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `Service extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_services`
-- **Fillable**: `uuid`, `name_vn`, `name_en`, `intro_vn`, `intro_en`, `content_vn`, `content_en`, `category_id`, `stt`, `slug_vn`, `slug_en`, `image_vn`, `image_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `status`, `home`
+- **Fillable**: `uuid`, `name`, `slug`, `intro`, `content`, `keyword`, `description`, `name_vn`, `name_en`, `intro_vn`, `intro_en`, `content_vn`, `content_en`, `category_id`, `stt`, `slug_vn`, `slug_en`, `image_vn`, `image_en`, `keyword_vn`, `keyword_en`, `description_vn`, `description_en`, `status`, `home`
 - **Eloquent Relationships**:
   - `cate()`: `belongsTo(CateService::class, 'category_id', 'id_cate_service')`
   - `activities()`: `morphMany(ActivitylogServiceProvider::determineActivityModel(), 'subject')`
@@ -1281,6 +1580,8 @@
   ```php
   function getSlugAttribute()
   function getNameAttribute()
+  function getIntroAttribute()
+  function getContentAttribute()
   function getImageAttribute()
   function getKeywordAttribute()
   function getKeywordsAttribute()
@@ -1289,6 +1590,8 @@
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -1330,6 +1633,9 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class SiteSetting`
@@ -1346,7 +1652,7 @@
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `Slider extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_sliders`
-- **Fillable**: `name_vn`, `name_en`, `link`, `image_desktop_vn`, `image_desktop_en`, `image_mobile_vn`, `image_mobile_en`, `stt`, `uuid`, `status`
+- **Fillable**: `name`, `name_vn`, `name_en`, `link`, `image_desktop_vn`, `image_desktop_en`, `image_mobile_vn`, `image_mobile_en`, `stt`, `uuid`, `status`
 - **Eloquent Relationships**:
   - `activities()`: `morphMany(ActivitylogServiceProvider::determineActivityModel(), 'subject')`
 - **Public API Methods**:
@@ -1363,6 +1669,8 @@
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getAvatarAttribute($value)
@@ -1402,23 +1710,29 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class System`
 - **Namespace**: `\App\Models`
 - **Hierarchy**: `System extends Model implements UrlRoutable, Stringable, QueueableEntity, JsonSerializable, Jsonable, HasBroadcastChannel, CanBeEscapedWhenCastToString, ArrayAccess, Arrayable`
 - **Table**: `tp_systems`
-- **Fillable**: `active_languages`, `email`, `email_alert`, `address_vn`, `address_en`, `phone`, `footer_vn`, `footer_en`, `facebook`, `youtube`, `twitter`, `instagram`, `zalo`, `favicon`, `logo`, `share_image`, `meta_title`, `name_vn`, `name_en`, `description_vn`, `description_en`, `keyword_vn`, `keyword_en`, `header_js`, `body_js`, `footer_js`, `map`, `contact_title_vn`, `contact_desc_vn`, `contact_title_en`, `contact_desc_en`
+- **Fillable**: `name`, `description`, `address`, `footer`, `keyword`, `contact_title`, `contact_desc`, `active_languages`, `email`, `email_alert`, `address_vn`, `address_en`, `phone`, `footer_vn`, `footer_en`, `facebook`, `youtube`, `twitter`, `instagram`, `zalo`, `favicon`, `logo`, `share_image`, `meta_title`, `name_vn`, `name_en`, `description_vn`, `description_en`, `keyword_vn`, `keyword_en`, `header_js`, `body_js`, `footer_js`, `map`, `contact_title_vn`, `contact_desc_vn`, `contact_title_en`, `contact_desc_en`
 - **Eloquent Relationships**:
   - `activities()`: `morphMany(ActivitylogServiceProvider::determineActivityModel(), 'subject')`
 - **Public API Methods**:
   ```php
+  function getActiveLanguagesAttribute($value)
   function getMetaNameAttribute()
   function getMetaKeywordAttribute()
   function getMetaDescriptionAttribute()
   static function all($columns = []): Illuminate\Database\Eloquent\Collection
   static function destroy($ids): int
   function newEloquentBuilder($query): Illuminate\Database\Eloquent\Builder
+  function getAttribute($key)
+  function setAttribute($key, $value)
   function getObservableEvents()
   function fireModelEvent($event, $halt = true, $relationName = null, $ids = [], $idsAttributes = [])
   function getImageVnAttribute($value)
@@ -1461,6 +1775,9 @@
   static function pivotUpdating($callback, $priority = 0)
   static function pivotUpdated($callback, $priority = 0)
   static function factory($count = null, $state = [])
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
   ```
 
 ### `class User`
@@ -1657,6 +1974,17 @@
   function createComment(array $data)
   ```
 
+### `interface ContactChannelRepositoryInterface`
+- **Namespace**: `\App\Repositories\Interfaces`
+- **Hierarchy**: `ContactChannelRepositoryInterface implements RepositoryInterface`
+- **Public API Methods**:
+  ```php
+  function getAllOrdered(): Illuminate\Database\Eloquent\Collection
+  function getActiveOrdered(): Illuminate\Database\Eloquent\Collection
+  function getMaxOrder(): int
+  function updateOrderByUuids(array $uuids): void
+  ```
+
 ### `interface ContactRepositoryInterface`
 - **Namespace**: `\App\Repositories\Interfaces`
 - **Hierarchy**: `ContactRepositoryInterface implements RepositoryInterface`
@@ -1707,6 +2035,17 @@
   function getFilteredGalleries(array $filters, $perPage = 10)
   function getActiveGalleries()
   function updateOrder($uuid, $order)
+  ```
+
+### `interface HomeSectionRepositoryInterface`
+- **Namespace**: `\App\Repositories\Interfaces`
+- **Hierarchy**: `HomeSectionRepositoryInterface implements RepositoryInterface`
+- **Public API Methods**:
+  ```php
+  function getAllOrdered()
+  function getActiveOrdered()
+  function getMaxOrder(): int
+  function updateOrderByUuids(array $orderedUuids): void
   ```
 
 ### `interface MailConfigRepositoryInterface`
@@ -1790,6 +2129,16 @@
   function getPageBySlug($slug)
   ```
 
+### `interface PartnerRepositoryInterface`
+- **Namespace**: `\App\Repositories\Interfaces`
+- **Hierarchy**: `PartnerRepositoryInterface implements RepositoryInterface`
+- **Public API Methods**:
+  ```php
+  function getFilteredPartners(array $filters, $perPage = 10)
+  function getActivePartners()
+  function updateOrder($uuid, $order)
+  ```
+
 ### `interface ProductRepositoryInterface`
 - **Namespace**: `\App\Repositories\Interfaces`
 - **Hierarchy**: `ProductRepositoryInterface implements RepositoryInterface`
@@ -1798,6 +2147,8 @@
   function getFilteredProducts(array $filters, $perPage = 10)
   function getActiveCategories()
   function getActiveBrands()
+  function syncAttributesAndVariants($product, array $data)
+  function getReusableAttributes(): array
   ```
 
 ### `interface ProjectRepositoryInterface`
@@ -1807,6 +2158,18 @@
   ```php
   function getFilteredProjects(array $filters, $perPage = 10)
   function getActiveCategories()
+  ```
+
+### `interface RedirectRepositoryInterface`
+- **Namespace**: `\App\Repositories\Interfaces`
+- **Hierarchy**: `RedirectRepositoryInterface implements RepositoryInterface`
+- **Public API Methods**:
+  ```php
+  function findActiveRedirectBySource(string $sourceUrl)
+  function findBySourceUrl(string $sourceUrl)
+  function paginateWithFilters(array $filters = [], int $perPage = 20)
+  function incrementHit(int $idRedirect): void
+  function destroyByUuids(array $uuids): int
   ```
 
 ### `interface RepositoryInterface`
@@ -2021,6 +2384,17 @@
   function createComment(array $data)
   ```
 
+### `class ContactChannelRepository`
+- **Namespace**: `\App\Repositories\Eloquent`
+- **Hierarchy**: `ContactChannelRepository extends BaseRepository implements RepositoryInterface, ContactChannelRepositoryInterface`
+- **Public API Methods**:
+  ```php
+  function getAllOrdered(): Illuminate\Database\Eloquent\Collection
+  function getActiveOrdered(): Illuminate\Database\Eloquent\Collection
+  function getMaxOrder(): int
+  function updateOrderByUuids(array $uuids): void
+  ```
+
 ### `class ContactRepository`
 - **Namespace**: `\App\Repositories\Eloquent`
 - **Hierarchy**: `ContactRepository extends BaseRepository implements RepositoryInterface, ContactRepositoryInterface`
@@ -2072,6 +2446,17 @@
   function getFilteredGalleries(array $filters, $perPage = 10)
   function getActiveGalleries()
   function updateOrder($uuid, $order)
+  ```
+
+### `class HomeSectionRepository`
+- **Namespace**: `\App\Repositories\Eloquent`
+- **Hierarchy**: `HomeSectionRepository extends BaseRepository implements RepositoryInterface, HomeSectionRepositoryInterface`
+- **Public API Methods**:
+  ```php
+  function getAllOrdered()
+  function getActiveOrdered()
+  function getMaxOrder(): int
+  function updateOrderByUuids(array $orderedUuids): void
   ```
 
 ### `class MailConfigRepository`
@@ -2157,6 +2542,16 @@
   function getPageBySlug($slug)
   ```
 
+### `class PartnerRepository`
+- **Namespace**: `\App\Repositories\Eloquent`
+- **Hierarchy**: `PartnerRepository extends BaseRepository implements RepositoryInterface, PartnerRepositoryInterface`
+- **Public API Methods**:
+  ```php
+  function getFilteredPartners(array $filters, $perPage = 10)
+  function getActivePartners()
+  function updateOrder($uuid, $order)
+  ```
+
 ### `class ProductRepository`
 - **Namespace**: `\App\Repositories\Eloquent`
 - **Hierarchy**: `ProductRepository extends BaseRepository implements RepositoryInterface, ProductRepositoryInterface`
@@ -2165,6 +2560,8 @@
   function getFilteredProducts(array $filters, $perPage = 10)
   function getActiveCategories()
   function getActiveBrands()
+  function syncAttributesAndVariants($product, array $data)
+  function getReusableAttributes(): array
   ```
 
 ### `class ProjectRepository`
@@ -2174,6 +2571,18 @@
   ```php
   function getFilteredProjects(array $filters, $perPage = 10)
   function getActiveCategories()
+  ```
+
+### `class RedirectRepository`
+- **Namespace**: `\App\Repositories\Eloquent`
+- **Hierarchy**: `RedirectRepository extends BaseRepository implements RepositoryInterface, RedirectRepositoryInterface`
+- **Public API Methods**:
+  ```php
+  function findActiveRedirectBySource(string $sourceUrl)
+  function findBySourceUrl(string $sourceUrl)
+  function paginateWithFilters(array $filters = [], int $perPage = 20)
+  function incrementHit(int $idRedirect): void
+  function destroyByUuids(array $uuids): int
   ```
 
 ### `class RoleRepository`
@@ -2304,6 +2713,26 @@
   function validateAndCreateComment(Illuminate\Http\Request $request, $type, $itemId)
   ```
 
+### `class ContactChannelService`
+- **Namespace**: `\App\Services`
+- **Public API Methods**:
+  ```php
+  function getAllOrdered(): Illuminate\Database\Eloquent\Collection
+  function getActiveOrdered(): Illuminate\Database\Eloquent\Collection
+  function create(Illuminate\Http\Request $request, array $validated): App\Models\ContactChannel
+  function update(Illuminate\Http\Request $request, string $uuid, array $validated): bool
+  function toggleStatus(string $uuid, int $status): bool
+  function reorder(array $uuids): void
+  function delete(string $uuid): bool
+  ```
+
+### `class ContentTocService`
+- **Namespace**: `\App\Services`
+- **Public API Methods**:
+  ```php
+  function process(?string $html): array
+  ```
+
 ### `class DashboardService`
 - **Namespace**: `\App\Services`
 - **Public API Methods**:
@@ -2327,6 +2756,19 @@
   ```php
   function cleanOldUploads(): bool
   function fetchAndSaveImage(string $keyword, int $width = 800, int $height = 600): ?string
+  ```
+
+### `class HomeLayoutService`
+- **Namespace**: `\App\Services`
+- **Public API Methods**:
+  ```php
+  function getBuilderData(): array
+  function addSections(array $payload): int
+  function updateSection(string $uuid, array $data): bool
+  function toggleStatus(string $uuid, int $status): bool
+  function reorder(array $orderedUuids): void
+  function deleteSection(string $uuid): bool
+  function flushHomeCaches(): void
   ```
 
 ### `class HomeService`
@@ -2440,6 +2882,25 @@
   static function forContent(int $maxAttempts = 100, int $decayMinutes = 1): self
   ```
 
+### `class RedirectService`
+- **Namespace**: `\App\Services`
+- **Public API Methods**:
+  ```php
+  function normalizePath(string $urlOrPath): string
+  function resolveRedirect(string $path): ?array
+  function recordHit(int $idRedirect): void
+  function record404(string $path): void
+  function registerSlugChangeRedirect(string $oldSlug, string $newSlug, int $statusCode = 301): void
+  function paginate(array $filters = [], int $perPage = 20)
+  function findByUuid(string $uuid)
+  function create(array $data)
+  function update(string $uuid, array $data): bool
+  function toggleStatus(string $uuid, int $status): bool
+  function delete(string $uuid): bool
+  function destroyAll(array $uuids): int
+  function flushCache(?string $sourceUrl = null): void
+  ```
+
 ### `class SearchService`
 - **Namespace**: `\App\Services`
 - **Public API Methods**:
@@ -2447,6 +2908,24 @@
   function searchProducts(Illuminate\Http\Request $request)
   function handleSearchRequest(Illuminate\Http\Request $request)
   function getSearchSuggestionsForAjax(Illuminate\Http\Request $request)
+  ```
+
+### `class SeoAnalysisService`
+- **Namespace**: `\App\Services`
+- **Public API Methods**:
+  ```php
+  function analyze(array $data): array
+  function calculateScore(array $data): int
+  function extractPrimaryKeyword(string $keywords): string
+  function containsText(string $haystack, string $needle): bool
+  function calculateKeywordDensity(string $content, string $keyword): float
+  function countWords(string $html): int
+  function countHeadings(string $html): int
+  function countImages(string $html): int
+  function countImagesWithAlt(string $html): int
+  function countInternalLinks(string $html): int
+  function countExternalLinks(string $html): int
+  function removeAccents(string $str): string
   ```
 
 ### `class ServiceService`
@@ -2471,7 +2950,7 @@
 - **Namespace**: `\App\Services`
 - **Public API Methods**:
   ```php
-  function generateXml(): string
+  function generateXml(bool $useCache = true): string
   ```
 
 ### `class SlugResolutionService`
@@ -2486,11 +2965,11 @@
 - **Namespace**: `\App\Services`
 - **Public API Methods**:
   ```php
-  function generateUniqueSlug(string $name, string $table, string $column = 'slug_vn', ?int $id = null): string
-  function generateUniqueSlugWithId(string $name, int $id, string $table, string $column = 'slug_vn'): string
+  function generateUniqueSlug(string $name, string $table, string $column = 'slug', ?int $id = null): string
+  function generateUniqueSlugWithId(string $name, int $id, string $table, string $column = 'slug'): string
   function isSlugUniqueAcrossTables(string $slug, ?string $excludeTable = null, ?int $excludeId = null): bool
-  function generateUniqueSlugGlobal(string $name, string $table, string $column = 'slug_vn', ?int $id = null): string
-  function generateUniqueSlugWithIdGlobal(string $name, int $id, string $table, string $column = 'slug_vn'): string
+  function generateUniqueSlugGlobal(string $name, string $table, string $column = 'slug', ?int $id = null): string
+  function generateUniqueSlugWithIdGlobal(string $name, int $id, string $table, string $column = 'slug'): string
   ```
 
 ---
@@ -2503,6 +2982,7 @@
 - **Public API Methods**:
   ```php
   function index()
+  function cartCount()
   function addToCart(Illuminate\Http\Request $request, $uuid, $quantity = 1)
   function updateCart(Illuminate\Http\Request $request)
   function removeItem(Illuminate\Http\Request $request, $uuid, $stt)
@@ -2577,6 +3057,7 @@
 - **Hierarchy**: `RouteController extends Controller`
 - **Public API Methods**:
   ```php
+  function resolveLocalized(string $locale, string $slug)
   function resolve($slug)
   ```
 
@@ -2758,6 +3239,19 @@
   function destroyAll(Illuminate\Http\Request $request)
   ```
 
+### `class ContactChannelController`
+- **Namespace**: `\App\Http\Controllers\Admin`
+- **Hierarchy**: `ContactChannelController extends Controller`
+- **Public API Methods**:
+  ```php
+  function index()
+  function store(App\Http\Requests\Admin\ContactChannelRequest $request)
+  function update(App\Http\Requests\Admin\ContactChannelRequest $request, string $uuid)
+  function status(string $uuid, int $status)
+  function reorder(Illuminate\Http\Request $request)
+  function destroy(Illuminate\Http\Request $request, string $uuid)
+  ```
+
 ### `class ContactController`
 - **Namespace**: `\App\Http\Controllers\Admin`
 - **Hierarchy**: `ContactController extends BaseController`
@@ -2845,6 +3339,19 @@
   function numericalOrder(Illuminate\Http\Request $request, $uuid)
   ```
 
+### `class HomeLayoutController`
+- **Namespace**: `\App\Http\Controllers\Admin`
+- **Hierarchy**: `HomeLayoutController extends Controller`
+- **Public API Methods**:
+  ```php
+  function index()
+  function store(App\Http\Requests\Admin\HomeLayoutRequest $request)
+  function update(Illuminate\Http\Request $request, string $uuid)
+  function status(string $uuid, int $status)
+  function reorder(Illuminate\Http\Request $request)
+  function destroy(Illuminate\Http\Request $request, string $uuid)
+  ```
+
 ### `class LfmUploadController`
 - **Namespace**: `\App\Http\Controllers\Admin`
 - **Hierarchy**: `LfmUploadController extends UploadController`
@@ -2925,6 +3432,7 @@
   function numericalOrder(Illuminate\Http\Request $request, $uuid)
   function destroy(string $uuid)
   function destroyAll(Illuminate\Http\Request $request)
+  function analyzeSeo(Illuminate\Http\Request $request)
   ```
 
 ### `class NewsSettingController`
@@ -2963,6 +3471,22 @@
   function destroyAll(Illuminate\Http\Request $request)
   ```
 
+### `class PartnerController`
+- **Namespace**: `\App\Http\Controllers\Admin`
+- **Hierarchy**: `PartnerController extends BaseController`
+- **Public API Methods**:
+  ```php
+  function index(Illuminate\Http\Request $request)
+  function store(App\Http\Requests\Admin\PartnerRequest $request)
+  function update(App\Http\Requests\Admin\PartnerRequest $request, string $uuid)
+  function create()
+  function edit(string $uuid, Illuminate\Http\Request $request)
+  function destroy(string $uuid)
+  function destroyAll(Illuminate\Http\Request $request)
+  function status(string $uuid, int $status, string $field)
+  function numericalOrder(Illuminate\Http\Request $request, string $uuid)
+  ```
+
 ### `class ProductController`
 - **Namespace**: `\App\Http\Controllers\Admin`
 - **Hierarchy**: `ProductController extends BaseController`
@@ -2977,6 +3501,7 @@
   function numericalOrder(Illuminate\Http\Request $request, $uuid)
   function destroy(string $uuid)
   function destroyAll(Illuminate\Http\Request $request)
+  function analyzeSeo(Illuminate\Http\Request $request)
   ```
 
 ### `class ProductSettingController`
@@ -3010,6 +3535,21 @@
   function update(App\Http\Requests\Admin\ProjectRequest $request, string $uuid)
   function status($uuid, $status, $field)
   function numericalOrder(Illuminate\Http\Request $request, $uuid)
+  function destroy(string $uuid)
+  function destroyAll(Illuminate\Http\Request $request)
+  ```
+
+### `class RedirectController`
+- **Namespace**: `\App\Http\Controllers\Admin`
+- **Hierarchy**: `RedirectController extends Controller`
+- **Public API Methods**:
+  ```php
+  function index(Illuminate\Http\Request $request)
+  function create()
+  function store(App\Http\Requests\Admin\RedirectRequest $request)
+  function edit(string $uuid)
+  function update(App\Http\Requests\Admin\RedirectRequest $request, string $uuid)
+  function status(string $uuid, int $status)
   function destroy(string $uuid)
   function destroyAll(Illuminate\Http\Request $request)
   ```
@@ -3073,6 +3613,8 @@
   ```php
   function index(Illuminate\Http\Request $request)
   function create()
+  function store(App\Http\Requests\Admin\UserRequest $request)
+  function quickStore(App\Http\Requests\Admin\QuickUserRequest $request)
   function edit($uuid)
   function update(App\Http\Requests\Admin\UserRequest $request, $uuid)
   function destroy($uuid)
@@ -3191,6 +3733,16 @@
   function rules(): array
   ```
 
+### `class ContactChannelRequest`
+- **Namespace**: `\App\Http\Requests\Admin`
+- **Hierarchy**: `ContactChannelRequest extends FormRequest implements ValidatesWhenResolved, ArrayAccess, Arrayable, Stringable`
+- **Public API Methods**:
+  ```php
+  function authorize(): bool
+  function rules(): array
+  function messages(): array
+  ```
+
 ### `class FeatureRequest`
 - **Namespace**: `\App\Http\Requests\Admin`
 - **Hierarchy**: `FeatureRequest extends BaseAdminRequest implements Stringable, Arrayable, ArrayAccess, ValidatesWhenResolved`
@@ -3216,6 +3768,15 @@
   ```php
   function rules(): array
   function messages(): array
+  ```
+
+### `class HomeLayoutRequest`
+- **Namespace**: `\App\Http\Requests\Admin`
+- **Hierarchy**: `HomeLayoutRequest extends FormRequest implements ValidatesWhenResolved, ArrayAccess, Arrayable, Stringable`
+- **Public API Methods**:
+  ```php
+  function authorize(): bool
+  function rules(): array
   ```
 
 ### `class MailConfigRequest`
@@ -3267,6 +3828,15 @@
   function messages(): array
   ```
 
+### `class PartnerRequest`
+- **Namespace**: `\App\Http\Requests\Admin`
+- **Hierarchy**: `PartnerRequest extends BaseAdminRequest implements Stringable, Arrayable, ArrayAccess, ValidatesWhenResolved`
+- **Public API Methods**:
+  ```php
+  function rules(): array
+  function messages(): array
+  ```
+
 ### `class ProductRequest`
 - **Namespace**: `\App\Http\Requests\Admin`
 - **Hierarchy**: `ProductRequest extends BaseAdminRequest implements Stringable, Arrayable, ArrayAccess, ValidatesWhenResolved`
@@ -3303,6 +3873,25 @@
   ```php
   function rules(): array
   function messages(): array
+  ```
+
+### `class QuickUserRequest`
+- **Namespace**: `\App\Http\Requests\Admin`
+- **Hierarchy**: `QuickUserRequest extends FormRequest implements ValidatesWhenResolved, ArrayAccess, Arrayable, Stringable`
+- **Public API Methods**:
+  ```php
+  function authorize(): bool
+  function rules(): array
+  function messages(): array
+  ```
+
+### `class RedirectRequest`
+- **Namespace**: `\App\Http\Requests\Admin`
+- **Hierarchy**: `RedirectRequest extends FormRequest implements ValidatesWhenResolved, ArrayAccess, Arrayable, Stringable`
+- **Public API Methods**:
+  ```php
+  function authorize(): bool
+  function rules(): array
   ```
 
 ### `class ServiceRequest`
@@ -3471,6 +4060,17 @@
   ```php
   function destroy(string $uuid)
   function destroyAll(Illuminate\Http\Request $request)
+  ```
+
+### `trait HasJsonTranslations`
+- **Namespace**: `\App\Traits`
+- **Public API Methods**:
+  ```php
+  function getTranslation(string $attribute, ?string $locale = null, bool $fallback = true): mixed
+  function setTranslation(string $attribute, string $locale, mixed $value): static
+  function getTranslations(string $attribute): array
+  function getAttribute($key)
+  function setAttribute($key, $value)
   ```
 
 ### `trait HasRoles`

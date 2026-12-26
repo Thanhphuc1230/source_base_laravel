@@ -50,9 +50,9 @@ Màu sắc xây dựng theo Logo thương hiệu và tâm lý thị giác ngành
 ## 3. LƯỚI BỐ CỤC, KHOẢNG CÁCH & BO GÓC TỐI GIẢN (SHARP-FIRST)
 
 - **Container chuẩn 1200px:** Mọi section căn thẳng tắp theo một lưới chung `max-w-[1200px]` (`.container-b2b` hoặc `max-w-7xl px-4 sm:px-6 lg:px-8 mx-auto`).
-- **Khoảng cách Section (Section Spacing):** 
-  - Desktop chuẩn `80px–96px` (`py-20` hoặc `py-24`) để tạo nhịp thở bằng khoảng trắng.
-  - Mobile chuẩn `56px` (`py-14`).
+- **Khoảng cách Section (Section Spacing):**
+  - Mỗi section bắt buộc có khoảng cách trên/dưới tối thiểu `10px` (`main > section { margin-top: 10px; margin-bottom: 10px; }`) kết hợp padding thoáng (`py-10 md:py-14`) để các khối không bao giờ bị dính sát nhau.
+  - Trang Giới thiệu / Trang tĩnh (`modules/page/index.blade.php`): Giảm khoảng cách 2 bên (`px-2 sm:px-4 lg:px-5`, inner card `p-4 sm:p-6 md:p-8`) để tối ưu không gian đọc, cỡ chữ nội dung tối thiểu `text-sm sm:text-base leading-7`.
 - **Bo góc tối giản (Sharp-First Radius):** 
   - **Ảnh, Card sản phẩm, Container, Bảng:** `0px` (`rounded-none`) hoặc tối đa `2px` (`rounded-[2px]`).
   - **Nút bấm & Input:** Tối đa `4px` (`rounded-[4px]`) hoặc `0px` (`rounded-none`).
@@ -70,7 +70,7 @@ Màu sắc xây dựng theo Logo thương hiệu và tâm lý thị giác ngành
 - Lớp phủ gradient tối tương phản cao (`from-black/85 via-black/50 to-transparent`) bảo đảm chữ trắng luôn đọc sắc nét trên mọi hình ảnh.
 - Tiêu đề slider: `text-2xl sm:text-4xl lg:text-[48px]`, font đậm, tối đa 2-3 dòng.
 - Cặp nút CTA: 1 nút chính màu nhấn Accent + 1 nút phụ viền sáng/màu thương hiệu.
-- Nút điều hướng mũi tên tròn mờ (`backdrop-blur-sm`), chấm phân trang mở rộng thành thanh màu nhấn khi active.
+- Nút điều hướng mũi tên sắc nét (`rounded-[4px]`, nền trắng/90, viền mảnh `border-border-subtle`, **CẤM** `backdrop-blur-sm` và `shadow-md`), chấm phân trang mở rộng thành thanh màu nhấn khi active, hỗ trợ vuốt cảm ứng (touch swipe) trên mobile.
 - Dưới Slider có **dải ngang 4 thông số hoạt động cốt lõi** của doanh nghiệp (Quy cách, Giao nhận/Triển khai, Kiểm định/Cam kết, Hỗ trợ) nằm trên nền tông màu rất nhạt.
 
 ---
@@ -93,7 +93,7 @@ Màu sắc xây dựng theo Logo thương hiệu và tâm lý thị giác ngành
 ```html
 <!-- Mẫu Thẻ Sản phẩm Chuẩn Base Equal-Height -->
 <div class="h-full flex flex-col">
-  <article class="h-full flex flex-col justify-between bg-white border border-slate-200 rounded-[8px] overflow-hidden hover:shadow-[0_10px_30px_rgba(0,0,0,0.08)] transition-all duration-300">
+  <article class="h-full flex flex-col justify-between bg-white border border-slate-200 rounded-[2px] overflow-hidden hover:shadow-[0_6px_20px_rgba(0,0,0,0.06)] transition-all duration-300">
     <div class="aspect-square w-full relative overflow-hidden bg-slate-50 flex-shrink-0">
       <img src="{{ $product->image }}" alt="{{ $product->name }}" class="absolute inset-0 w-full h-full object-cover hover:scale-105 transition-transform duration-500">
     </div>
@@ -106,7 +106,7 @@ Màu sắc xây dựng theo Logo thương hiệu và tâm lý thị giác ngành
       </div>
       <div class="mt-auto pt-3 border-t border-slate-100 flex items-center justify-between">
         <span class="font-bold text-primary text-base">{{ number_format($product->price) }}đ</span>
-        <a href="{{ route('web.resolve', $product->slug) }}" class="px-3 py-1.5 text-xs font-semibold rounded-[8px] bg-primary text-white hover:bg-primary-dark transition-colors">
+        <a href="{{ route('web.resolve', $product->slug) }}" class="px-3 py-1.5 text-xs font-semibold rounded-[4px] bg-primary text-white hover:bg-primary-dark transition-colors">
           Chi tiết
         </a>
       </div>
@@ -138,13 +138,13 @@ Màu sắc xây dựng theo Logo thương hiệu và tâm lý thị giác ngành
 
 ---
 
-## 7. FLOATING ACTION BUTTONS NGUYÊN BẢN
+## 7. FLOATING CONTACT CHANNELS (100% ĐỘNG TỪ CSDL & KÉO THẢ)
 
-Cố định góc dưới bên phải (`fixed bottom-4 right-3 md:bottom-5 md:right-5 z-50 flex flex-col gap-3`):
-1. **Hotline Call Button:** Tròn đỏ (`bg-red-600`), icon `fas fa-phone-volume`, chuông nhấp nháy (`animate-ping`), tooltip hiện số hotline.
-2. **Zalo Chat Button:** Tròn xanh Zalo (`bg-[#0084FF]`), icon `fas fa-comment-dots`, tooltip "Chat Zalo tư vấn".
-3. **Move to Top Button:** Tròn tối màu (`bg-slate-900`), icon `fas fa-arrow-up`, tự động hiện khi cuộn chuột > 250px.
-*Toàn bộ 3 nút này phải nằm tập trung trong `resources/views/frontend/partials/contact_buttons.blade.php` (Rule 10).*
+Cố định góc dưới bên phải (`fixed right-3 bottom-4 md:right-5 md:bottom-5 z-50 flex flex-col gap-3 items-center`):
+- **100% dữ liệu động từ bảng `tp_contact_channels`** (`$contact_channels` inject qua `FrontendComposer`), quản trị tại Admin → **Liên hệ → Nút liên hệ nổi (Kéo thả)** (`admin.contact-channel.index`).
+- Hỗ trợ thêm không giới hạn kênh (Hotline, Zalo, Messenger, Email, Link), upload ảnh **Avatar/Icon** tùy chỉnh (tự nén WebP vào `public/uploads/contact-channel/`), chọn màu nền, bật/tắt hiệu ứng sóng, và **kéo-thả SortableJS** để sắp xếp vị trí hiển thị.
+- **CẤM hardcode** số điện thoại hay icon tĩnh trong `resources/views/frontend/partials/contact_buttons.blade.php` (chỉ fallback từ `$web->phone`/`$web->zalo` khi bảng chưa có dữ liệu).
+- Nút **Move to Top** tự động hiện khi cuộn > 250px, xử lý sự kiện tập trung trong `public/frontend/js/header.js` (không viết `<script>` inline trong Blade).
 
 ---
 

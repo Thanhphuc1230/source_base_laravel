@@ -39,6 +39,7 @@
 | **Giới thiệu (About)** | `app/Http/Controllers/Admin/AboutController.php` | N/A (Single-record module) | `AboutRepository.php`<br>`app/Models/About.php` | `resources/views/admin/modules/about/edit.blade.php` |
 | **Trang tĩnh (Page)** | `app/Http/Controllers/Admin/PageController.php` | `app/Http/Requests/Admin/PageRequest.php` | `PageRepository.php`<br>`app/Models/Page.php` | `resources/views/admin/modules/page/` |
 | **Khách hàng Liên hệ** | `app/Http/Controllers/Admin/ContactController.php` | N/A | `ContactRepository.php`<br>`app/Models/Contact.php` | `resources/views/admin/modules/contact/` |
+| **Nút Liên hệ Nổi (Kéo thả)** | `app/Http/Controllers/Admin/ContactChannelController.php` | `app/Http/Requests/Admin/ContactChannelRequest.php` | `ContactChannelRepository.php`<br>`app/Models/ContactChannel.php`<br>`app/Services/ContactChannelService.php` | `resources/views/admin/modules/contact-channel/index.blade.php` |
 
 ---
 
